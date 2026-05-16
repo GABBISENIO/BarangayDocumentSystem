@@ -1,0 +1,1184 @@
+﻿@{ Layout = null; }
+<!DOCTYPE html>
+<html ng-app="MySystem">
+<head>
+    <meta charset="utf-8" />
+    <title>Users Management — Barangay Document System</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-w: 220px;
+            --green-dark: #0f2318;
+            --green: #1a3a2a;
+            --green-mid: #2a5c3f;
+            --green-accent: #3d8b5e;
+            --green-light: #4caf7d;
+            --cream: #f4f1eb;
+            --bg: #f0ede6;
+            --white: #ffffff;
+            --ink: #111a15;
+            --muted: #6b7a70;
+            --border: #ddd8cf;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans',sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--green-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 22px 20px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--green-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+            .logo-icon .material-icons {
+                color: #fff;
+                font-size: 18px;
+            }
+
+        .logo-text strong {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .logo-text span {
+            color: rgba(255,255,255,0.35);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-section {
+            padding: 20px 12px 8px;
+        }
+
+        .sidebar-section-label {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            padding: 0 8px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .char-counter {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+            text-align: right;
+        }
+
+            .char-counter.warning {
+                color: #f59e0b;
+            }
+
+            .char-counter.danger {
+                color: #f43f5e;
+            }
+
+        .field-warn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #f43f5e;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.2s, max-height 0.2s;
+            pointer-events: none;
+            margin-top: 4px;
+        }
+
+            .field-warn.visible {
+                opacity: 1;
+                max-height: 20px;
+            }
+
+            .field-warn .material-icons {
+                font-size: 12px;
+            }
+
+        .field-control.error {
+            border-color: #f43f5e;
+            background: #fff5f5;
+        }
+
+        .field-control.at-limit {
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 7px;
+            color: rgba(255,255,255,0.55);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            margin-bottom: 2px;
+        }
+
+            .nav-item:hover {
+                background: rgba(255,255,255,0.07);
+                color: rgba(255,255,255,0.85);
+            }
+
+            .nav-item.active {
+                background: var(--green-accent);
+                color: #fff;
+            }
+
+            .nav-item .material-icons {
+                font-size: 17px;
+                flex-shrink: 0;
+            }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.07);
+            margin: 8px 12px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--green-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .user-info strong {
+            display: block;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .user-info span {
+            color: rgba(255,255,255,0.3);
+            font-size: 10px;
+        }
+
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 56px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .topbar-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+
+            .icon-btn:hover {
+                background: var(--bg);
+            }
+
+            .icon-btn .material-icons {
+                font-size: 17px;
+                color: var(--muted);
+            }
+
+        .notif-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #f43f5e;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3px;
+            border: 1.5px solid var(--white);
+        }
+
+        .notif-dropdown {
+            position: absolute;
+            top: 42px;
+            right: 0;
+            width: 320px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .notif-drop-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .notif-drop-head strong {
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--ink);
+            }
+
+            .notif-drop-head span {
+                font-size: 11px;
+                color: var(--green-accent);
+                cursor: pointer;
+            }
+
+        .notif-drop-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.12s;
+            align-items: flex-start;
+        }
+
+            .notif-drop-item:last-child {
+                border-bottom: none;
+            }
+
+            .notif-drop-item:hover {
+                background: var(--bg);
+            }
+
+            .notif-drop-item.unread {
+                background: rgba(61,139,94,0.04);
+            }
+
+        .notif-drop-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(61,139,94,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            .notif-drop-icon .material-icons {
+                font-size: 15px;
+                color: var(--green-accent);
+            }
+
+        .notif-drop-body strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .notif-drop-body p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .notif-drop-time {
+            font-size: 10px;
+            color: var(--border);
+            white-space: nowrap;
+            margin-left: auto;
+            padding-top: 2px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .notif-empty {
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .content {
+            padding: 28px 32px;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .page-sub {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .btn-add {
+            height: 40px;
+            background: var(--green);
+            border: none;
+            border-radius: 8px;
+            color: var(--cream);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 0 18px;
+            transition: all 0.15s;
+        }
+
+            .btn-add:hover {
+                background: var(--green-mid);
+            }
+
+            .btn-add .material-icons {
+                font-size: 16px;
+            }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .card-head {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-head-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-head .material-icons {
+            font-size: 16px;
+            color: var(--green-accent);
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        /* ── SEARCH + FILTER BAR ── */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            padding: 0 12px;
+            height: 34px;
+            gap: 8px;
+        }
+
+            .search-bar .material-icons {
+                font-size: 16px;
+                color: var(--muted);
+            }
+
+            .search-bar input {
+                border: none;
+                background: transparent;
+                outline: none;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 13px;
+                color: var(--ink);
+                width: 190px;
+            }
+
+        .role-filter-select {
+            padding: 0 10px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 12px;
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .card-head-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .users-table th {
+                text-align: left;
+                font-size: 11px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--muted);
+                background: var(--bg);
+                padding: 12px 16px;
+                border-bottom: 2px solid var(--border);
+            }
+
+            .users-table td {
+                padding: 12px 16px;
+                border-bottom: 1px solid var(--border);
+                font-size: 13px;
+                color: var(--ink);
+                vertical-align: middle;
+            }
+
+            .users-table tbody tr:hover {
+                background: var(--bg);
+            }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+            .role-badge.admin {
+                background: rgba(61,139,94,0.12);
+                color: #3d8b5e;
+            }
+
+            .role-badge.staff {
+                background: rgba(245,158,11,0.12);
+                color: #d97706;
+            }
+
+            .role-badge.secretary {
+                background: rgba(139,92,246,0.12);
+                color: #8b5cf6;
+            }
+
+            .role-badge.resident {
+                background: rgba(59,130,246,0.12);
+                color: #3b82f6;
+            }
+
+        .empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+            .empty .material-icons {
+                font-size: 32px;
+                color: var(--border);
+                display: block;
+                margin-bottom: 8px;
+            }
+
+        .footer {
+            padding: 16px 32px;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .modal.show {
+                display: flex;
+            }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            width: 500px;
+            max-width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .modal-header h3 {
+                font-size: 16px;
+                font-weight: 600;
+                color: var(--ink);
+            }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+            .modal-close:hover {
+                color: #f43f5e;
+            }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .field-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            border-radius: 8px;
+            transition: border-color 0.15s;
+            overflow: hidden;
+        }
+
+            .field-control:focus-within {
+                border-color: var(--green);
+                background: var(--white);
+            }
+
+            .field-control .material-icons {
+                padding: 0 12px;
+                color: #c8c4bc;
+                font-size: 18px;
+            }
+
+            .field-control input, .field-control select {
+                flex: 1;
+                border: none;
+                outline: none;
+                background: transparent;
+                padding: 11px 14px 11px 0;
+                font-family: 'DM Sans',sans-serif;
+                font-size: 13px;
+                color: var(--ink);
+            }
+
+        .btn-modal-primary {
+            height: 40px;
+            background: var(--green);
+            border: none;
+            border-radius: 8px;
+            color: var(--cream);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 0 20px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+            .btn-modal-primary:hover {
+                background: var(--green-mid);
+            }
+
+        .btn-modal-secondary {
+            height: 40px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--muted);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 0 20px;
+            cursor: pointer;
+        }
+
+            .btn-modal-secondary:hover {
+                background: var(--bg);
+            }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #dc2626;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: all 0.15s;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 8px;
+        }
+
+            .btn-delete:hover {
+                background: rgba(220, 38, 38, 0.1);
+            }
+
+            .btn-delete .material-icons {
+                font-size: 16px;
+            }
+
+        .action-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body ng-controller="MySystemController" ng-init="loadAllUsers()">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="material-icons">account_balance</i></div>
+            <div class="logo-text"><strong>Barangay Docs</strong><span>Admin Portal</span></div>
+        </div>
+        <div class="sidebar-section">
+            <p class="sidebar-section-label">Admin</p>
+            <a class="nav-item" ng-click="goAdminDashboard()"><i class="material-icons">dashboard</i> Dashboard</a>
+            <a class="nav-item" ng-click="goAdminDocMgmt()"><i class="material-icons">description</i> Doc Management</a>
+            <a class="nav-item" ng-click="goAdminTracking()"><i class="material-icons">track_changes</i> Processing</a>
+            <a class="nav-item" ng-click="goAdminReports()"><i class="material-icons">bar_chart</i> Reports</a>
+            <a class="nav-item active"><i class="material-icons">people</i> Users</a>
+            <a class="nav-item" ng-click="goAdminNotifications()"><i class="material-icons">notifications</i> Notifications</a>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section">
+            <p class="sidebar-section-label">System</p>
+            <a class="nav-item" ng-click="logout()"><i class="material-icons">logout</i> Logout</a>
+        </div>
+        <div class="sidebar-bottom">
+            <div class="user-pill">
+                <div class="user-avatar">AD</div>
+                <div class="user-info"><strong>{{FName}} {{LName}}</strong><span>Administrator</span></div>
+            </div>
+        </div>
+    </aside>
+    <div class="main">
+        <header class="topbar">
+            <span class="topbar-title">Users Management</span>
+            <div class="topbar-actions">
+                <div class="icon-btn" ng-click="toggleNotifDropdown()" style="position:relative;">
+                    <i class="material-icons">notifications_none</i>
+                    <span class="notif-count" ng-if="unreadCount > 0">{{unreadCount}}</span>
+                </div>
+                <div class="notif-dropdown" ng-if="showNotifDropdown">
+                    <div class="notif-drop-head"><strong>Notifications</strong><span ng-click="closeNotifDropdown()">Close</span></div>
+                    <div ng-if="bellNotifications.length > 0">
+                        <div class="notif-drop-item" ng-repeat="n in bellNotifications" ng-class="{'unread': n.is_read===0}"
+                             ng-click="markRead(n)">
+                            <div class="notif-drop-icon"><i class="material-icons">notifications</i></div>
+                            <div class="notif-drop-body">
+                                <strong>{{n.title}}</strong>
+                                <p>{{n.message}}</p>
+                            </div>
+                            <span class="notif-drop-time">{{n.sent_at | date:'MMM d'}}</span>
+                        </div>
+                    </div>
+                    <div class="notif-empty" ng-if="bellNotifications.length === 0">No new notifications.</div>
+                </div>
+            </div>
+        </header>
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Users Management</h1>
+                    <p class="page-sub">View all registered users and manage roles.</p>
+                </div>
+                <button class="btn-add" ng-click="openAddUserModal()">
+                    <i class="material-icons">person_add</i> ADD USER
+                </button>
+            </div>
+
+            <!-- ALL USERS LIST -->
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-head-left">
+                        <i class="material-icons">people</i>
+                        <span class="card-title">All Users ({{(allUsersList | filter:userSearchFilter()).length}})</span>
+                    </div>
+                    <!-- ── SEARCH + FILTER (NEW) ── -->
+                    <div class="card-head-right">
+                        <div class="search-bar">
+                            <i class="material-icons">search</i>
+                            <input type="text" ng-model="userSearch" placeholder="Search name or username...">
+                        </div>
+                        <select class="role-filter-select" ng-model="roleFilter">
+                            <option value="">All Roles</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Staff">Staff</option>
+                            <option value="Secretary">Secretary</option>
+                            <option value="Resident">Resident</option>
+                        </select>
+                        <button class="btn-add" ng-click="loadAllUsers()" style="height: 34px; padding: 0 12px; font-size: 11px;">
+                            <i class="material-icons">refresh</i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="users-table" ng-if="allUsersList.length > 0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Contact</th>
+                                <th>Role</th>
+                                <th>Registered Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- ── FILTER APPLIED HERE (NEW) ── -->
+                            <tr ng-repeat="user in pagedUsers()">
+                                <td>#{{user.user_id}}</td>
+                                <td>
+                                    <strong>{{user.first_name}} {{user.last_name}}</strong>
+                                </td>
+                                <td>{{user.username}}</td>
+                                <td>{{user.email || '—'}}</td>
+                                <td>{{user.contact || '—'}}</td>
+                                <td>
+                                    <!-- ── RESIDENT BADGE FIX (NEW) ── -->
+                                    <span class="role-badge" ng-class="{
+                                        'admin': user.role_name === 'Admin',
+                                        'staff': user.role_name === 'Staff',
+                                        'secretary': user.role_name === 'Secretary',
+                                        'resident': user.role_name === 'Resident' || user.role_name === 'User' || user.role_id == 4
+                                    }">
+                                        {{user.role_id == 4 ? 'Resident' : user.role_name}}
+                                    </span>
+                                </td>
+                                <td>{{user.created_at | date:'MMM d, yyyy'}}</td>
+                                <td class="action-cell">
+                                    <select ng-model="user.newRoleId" ng-change="updateUserRoleFromList(user.user_id, user.newRoleId)" style="padding: 5px; border-radius: 6px; border: 1px solid var(--border); font-size: 12px; width: 110px;">
+                                        <option value="">Change Role</option>
+                                        <option value="1">Admin</option>
+                                        <option value="2">Staff</option>
+                                        <option value="3">Secretary</option>
+                                        <option value="4">Resident</option>
+                                    </select>
+                                    <button class="btn-delete" ng-click="deleteUser(user.user_id, user.username)" title="Delete User">
+                                        <i class="material-icons">delete</i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="empty" ng-if="allUsersList.length === 0">
+                        <i class="material-icons">inbox</i>No users found.
+                    </div>
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="pagination-wrap" ng-if="getFilteredUsers().length > userPageSize" style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--border);background:var(--bg);">
+                    <span style="font-size:11px;color:var(--muted);">
+                        Showing {{(userCurrentPage-1)*userPageSize+1}}–{{Math.min(userCurrentPage*userPageSize, getFilteredUsers().length)}} of {{getFilteredUsers().length}} users
+                    </span>
+                    <div style="display:flex;gap:4px;">
+                        <button style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;" ng-click="userGoToPage(userCurrentPage-1)" ng-disabled="userCurrentPage===1">
+                            <i class="material-icons" style="font-size:15px;">chevron_left</i>
+                        </button>
+                        <button ng-repeat="p in userPageRange() track by $index"
+                                ng-click="userGoToPage(p)"
+                                style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;"
+                                ng-style="p===userCurrentPage ? {'background':'#1a3a2a','color':'#fff','border-color':'#1a3a2a'} : {'background':'#fff','color':'#111a15'}">
+                            {{p}}
+                        </button>
+                        <button style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;" ng-click="userGoToPage(userCurrentPage+1)" ng-disabled="userCurrentPage===userTotalPages()">
+                            <i class="material-icons" style="font-size:15px;">chevron_right</i>
+                        </button>
+                    </div>
+                </div>
+                <div style="display:none;">
+                </div>
+            </div>
+        </div>
+        <footer class="footer">Barangay E-Services &mdash; Admin Portal &mdash; &copy; 2026</footer>
+    </div>
+
+    <!-- ADD USER MODAL -->
+    <div class="modal" id="addUserModal" ng-class="{'show': showAddUserModal}">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="material-icons" style="font-size: 18px; margin-right: 8px;">person_add</i> Add New User</h3>
+                <button class="modal-close" ng-click="closeAddUserModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="grid-2">
+                    <div class="field">
+                        <label class="field-label">First Name *</label>
+                        <div class="field-control" ng-class="{'at-limit': newUser.firstName.length >= 50}">
+                            <i class="material-icons">person</i>
+                            <input type="text" ng-model="newUser.firstName" placeholder="First name" maxlength="50" ng-change="validateFirstName()">
+                        </div>
+                        <div class="char-counter" ng-class="{'warning': newUser.firstName.length > 40, 'danger': newUser.firstName.length >= 50}">
+                            {{newUser.firstName.length || 0}}/50 characters
+                        </div>
+                        <span class="field-warn" ng-class="{'visible': newUser.firstName && newUser.firstName.length >= 50}">
+                            <i class="material-icons">error_outline</i> Maximum 50 characters reached
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label class="field-label">Last Name *</label>
+                        <div class="field-control" ng-class="{'at-limit': newUser.lastName.length >= 50}">
+                            <i class="material-icons">person</i>
+                            <input type="text" ng-model="newUser.lastName" placeholder="Last name" maxlength="50" ng-change="validateLastName()">
+                        </div>
+                        <div class="char-counter" ng-class="{'warning': newUser.lastName.length > 40, 'danger': newUser.lastName.length >= 50}">
+                            {{newUser.lastName.length || 0}}/50 characters
+                        </div>
+                        <span class="field-warn" ng-class="{'visible': newUser.lastName && newUser.lastName.length >= 50}">
+                            <i class="material-icons">error_outline</i> Maximum 50 characters reached
+                        </span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label class="field-label">Username *</label>
+                        <div class="field-control" ng-class="{'at-limit': newUser.username.length >= 50}">
+                            <i class="material-icons">account_circle</i>
+                            <input type="text" ng-model="newUser.username" placeholder="Username" maxlength="50" ng-change="validateUsername()">
+                        </div>
+                        <div class="char-counter" ng-class="{'warning': newUser.username.length > 40, 'danger': newUser.username.length >= 50}">
+                            {{newUser.username.length || 0}}/50 characters
+                        </div>
+                        <span class="field-warn" ng-class="{'visible': newUser.username && newUser.username.length >= 50}">
+                            <i class="material-icons">error_outline</i> Maximum 50 characters reached
+                        </span>
+                        <span class="field-warn" ng-show="newUser.username && !isValidUsername(newUser.username)">
+                            <i class="material-icons">error_outline</i> Only letters, numbers, and underscores allowed
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label class="field-label">Email *</label>
+                        <div class="field-control" ng-class="{'at-limit': newUser.email.length >= 100}">
+                            <i class="material-icons">email</i>
+                            <input type="text" ng-model="newUser.email" placeholder="email@example.com" maxlength="100" ng-change="validateEmail()">
+                        </div>
+                        <div class="char-counter" ng-class="{'warning': newUser.email.length > 80, 'danger': newUser.email.length >= 100}">
+                            {{newUser.email.length || 0}}/100 characters
+                        </div>
+                        <span class="field-warn" ng-class="{'visible': newUser.email && newUser.email.length >= 100}">
+                            <i class="material-icons">error_outline</i> Maximum 100 characters reached
+                        </span>
+                        <span class="field-warn" ng-class="{'visible': newUser.email && !hasAtSymbol(newUser.email)}">
+                            <i class="material-icons">error_outline</i> Email must contain @@ symbol
+                        </span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label class="field-label">Contact Number</label>
+                        <div class="field-control" ng-class="{'at-limit': newUser.contact.length >= 15}">
+                            <i class="material-icons">phone</i>
+                            <input type="text" ng-model="newUser.contact" placeholder="09XXXXXXXXX" maxlength="15" ng-change="validateContact()" ng-keypress="allowOnlyNumbers($event)">
+                        </div>
+                        <div class="char-counter" ng-class="{'warning': newUser.contact.length > 12, 'danger': newUser.contact.length >= 15}">
+                            {{newUser.contact.length || 0}}/15 characters
+                        </div>
+                        <span class="field-warn" ng-show="showContactWarning(newUser.contact)">
+                            <i class="material-icons">error_outline</i> Numbers only
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label class="field-label">Role *</label>
+                        <div class="field-control">
+                            <i class="material-icons">badge</i>
+                            <select ng-model="newUser.roleId">
+                                <option value="">Select Role</option>
+                                <option value="1">Admin</option>
+                                <option value="2">Staff</option>
+                                <option value="3">Secretary</option>
+                                <option value="4">Resident</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label class="field-label">Password *</label>
+                        <div class="field-control" ng-class="{'at-limit': newUser.password.length >= 50}">
+                            <i class="material-icons">lock</i>
+                            <input type="password" ng-model="newUser.password" placeholder="Password (min 6 chars)" maxlength="50" ng-change="validatePassword()">
+                        </div>
+                        <div class="char-counter" ng-class="{'warning': newUser.password.length > 40, 'danger': newUser.password.length >= 50}">
+                            {{newUser.password.length || 0}}/50 characters
+                        </div>
+                        <span class="field-warn" ng-class="{'visible': newUser.password && newUser.password.length < 6}">
+                            <i class="material-icons">error_outline</i> Password must be at least 6 characters
+                        </span>
+                        <span class="field-warn" ng-class="{'visible': newUser.password && newUser.password.length >= 50}">
+                            <i class="material-icons">error_outline</i> Maximum 50 characters reached
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label class="field-label">Confirm Password *</label>
+                        <div class="field-control" ng-class="{'at-limit': newUser.confirmPassword.length >= 50, 'error': newUser.confirmPassword && newUser.password !== newUser.confirmPassword}">
+                            <i class="material-icons">lock_outline</i>
+                            <input type="password" ng-model="newUser.confirmPassword" placeholder="Confirm password" maxlength="50" ng-change="validateConfirmPassword()">
+                        </div>
+                        <span class="field-warn" ng-class="{'visible': newUser.confirmPassword && newUser.password !== newUser.confirmPassword}">
+                            <i class="material-icons">error_outline</i> Passwords do not match
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-secondary" ng-click="closeAddUserModal()">Cancel</button>
+                <button class="btn-modal-primary" ng-click="addNewUserFromModal()">Add User</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+    <script src="~/Scripts/MySystemScripts/Controller.js"></script>
+    <script src="~/Scripts/MySystemScripts/Service.js"></script>
+
+    <!-- ── SEARCH + PAGINATION ── -->
+    <script>
+        angular.element(document).ready(function () {
+            var scope = angular.element(document.body).scope();
+
+            scope.userPageSize = 10;
+            scope.userCurrentPage = 1;
+
+            scope.userSearchFilter = function () {
+                return function (user) {
+                    var matchSearch = true;
+                    var matchRole = true;
+                    if (scope.userSearch) {
+                        var q = scope.userSearch.toLowerCase();
+                        var fullName = ((user.first_name || '') + ' ' + (user.last_name || '')).toLowerCase();
+                        var username = (user.username || '').toLowerCase();
+                        matchSearch = fullName.indexOf(q) !== -1 || username.indexOf(q) !== -1;
+                    }
+                    if (scope.roleFilter) {
+                        var displayRole = user.role_id == 4 ? 'Resident' : (user.role_name || '');
+                        matchRole = displayRole === scope.roleFilter;
+                    }
+                    return matchSearch && matchRole;
+                };
+            };
+
+            scope.getFilteredUsers = function () {
+                return (scope.allUsersList || []).filter(scope.userSearchFilter()).sort(function (a, b) {
+                    if (a.role_id !== b.role_id) return a.role_id - b.role_id;
+                    return (a.first_name || '').localeCompare(b.first_name || '');
+                });
+            };
+
+            scope.userTotalPages = function () {
+                return Math.max(1, Math.ceil(scope.getFilteredUsers().length / scope.userPageSize));
+            };
+
+            scope.pagedUsers = function () {
+                var start = (scope.userCurrentPage - 1) * scope.userPageSize;
+                return scope.getFilteredUsers().slice(start, start + scope.userPageSize);
+            };
+
+            scope.userGoToPage = function (p) {
+                if (p < 1 || p > scope.userTotalPages()) return;
+                scope.userCurrentPage = p;
+                scope.$apply();
+            };
+
+            scope.userPageRange = function () {
+                var total = scope.userTotalPages();
+                var current = scope.userCurrentPage;
+                var pages = [];
+                var start = Math.max(1, current - 2);
+                var end = Math.min(total, start + 4);
+                if (end - start < 4) start = Math.max(1, end - 4);
+                for (var i = start; i <= end; i++) pages.push(i);
+                return pages;
+            };
+
+            // Reset to page 1 on search/filter change
+            scope.$watch('userSearch', function () { scope.userCurrentPage = 1; });
+            scope.$watch('roleFilter', function () { scope.userCurrentPage = 1; });
+            scope.Math = Math;
+        });
+    </script>
+</body>
+</html>

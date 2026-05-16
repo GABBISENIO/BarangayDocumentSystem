@@ -1,0 +1,545 @@
+﻿@{ Layout = null; }
+<!DOCTYPE html>
+<html ng-app="MySystem">
+<head>
+    <meta charset="utf-8" />
+    <title>User Records — Barangay Document System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #1a3a2a;
+            --green2: #234d38;
+            --cream: #f5f0e8;
+            --ink: #1c1c1c;
+            --muted: #6b6b5e;
+            --border: #d4cfc4;
+            --white: #ffffff;
+            --bg: #f0ece3;
+            --danger: #8b2e2e;
+            --danger-bg: #fff5f5;
+            --danger-border: #d4b0b0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'Jost',sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            flex: 1;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 40px 36px;
+            width: 100%;
+        }
+
+        /* ── TOPBAR (matches registration/login) ── */
+        .topbar {
+            background: var(--green);
+            border-bottom: 2px solid rgba(255,255,255,0.12);
+            box-shadow: 0 3px 14px rgba(0,0,0,0.22);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 58px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            .topbar-icon .material-icons {
+                color: var(--cream);
+                font-size: 17px;
+            }
+
+        .topbar-name {
+            font-family: 'Cormorant Garamond',serif;
+            color: var(--cream);
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .topbar-sub {
+            color: rgba(245,240,232,0.45);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .topbar-badge {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 5px 14px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+            .topbar-badge .material-icons {
+                color: rgba(245,240,232,0.6);
+                font-size: 13px;
+            }
+
+            .topbar-badge span {
+                color: rgba(245,240,232,0.7);
+                font-size: 10px;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                font-weight: 500;
+            }
+
+        .breadbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .breadbar .material-icons {
+                font-size: 13px;
+                color: var(--muted);
+            }
+
+        .bread-text {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .bread-sep {
+            font-size: 11px;
+            color: var(--border);
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond',serif;
+            color: var(--ink);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .page-sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 28px;
+            font-weight: 300;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .card-head {
+            padding: 14px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .card-head .material-icons {
+                font-size: 15px;
+                color: var(--muted);
+            }
+
+        .card-head-title {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .styled-table th {
+                padding: 12px 24px;
+                font-size: 10px;
+                font-weight: 600;
+                letter-spacing: 1.8px;
+                text-transform: uppercase;
+                color: var(--muted);
+                text-align: left;
+                border-bottom: 1px solid var(--border);
+                background: var(--cream);
+            }
+
+            .styled-table td {
+                padding: 15px 24px;
+                color: var(--ink);
+                font-size: 14px;
+                border-bottom: 1px solid #ece8e0;
+            }
+
+            .styled-table tr:last-child td {
+                border-bottom: none;
+            }
+
+            .styled-table tbody tr:hover td {
+                background: #faf8f4;
+            }
+
+        .btn-update {
+            background: var(--green) !important;
+            border: none !important;
+            border-radius: 0 !important;
+            font-family: 'Jost',sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            letter-spacing: 1.5px !important;
+            color: var(--cream) !important;
+            box-shadow: none !important;
+            margin-right: 8px !important;
+            height: 32px !important;
+            line-height: 32px !important;
+            padding: 0 14px !important;
+        }
+
+        .btn-delete {
+            background: transparent !important;
+            border: 1px solid var(--danger-border) !important;
+            border-radius: 0 !important;
+            font-family: 'Jost',sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            letter-spacing: 1.5px !important;
+            color: var(--danger) !important;
+            box-shadow: none !important;
+            height: 32px !important;
+            line-height: 32px !important;
+            padding: 0 14px !important;
+        }
+
+            .btn-delete:hover {
+                background: var(--danger-bg) !important;
+                border-color: var(--danger) !important;
+            }
+
+        .nav-btn {
+            border-radius: 0 !important;
+            font-family: 'Jost',sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            letter-spacing: 1.5px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px;
+            padding: 0 16px !important;
+            margin-right: 8px !important;
+            margin-bottom: 8px !important;
+            box-shadow: none !important;
+        }
+
+        .nav-btn-solid {
+            background: var(--green) !important;
+            border: none !important;
+            color: var(--cream) !important;
+        }
+
+            .nav-btn-solid:hover {
+                background: var(--green2) !important;
+            }
+
+        .nav-btn-outline {
+            background: transparent !important;
+            border: 1px solid var(--border) !important;
+            color: var(--ink) !important;
+        }
+
+            .nav-btn-outline:hover {
+                border-color: var(--green) !important;
+                color: var(--green) !important;
+            }
+
+        .empty-state {
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+            .empty-state .material-icons {
+                font-size: 36px;
+                color: var(--border);
+                display: block;
+                margin-bottom: 12px;
+            }
+
+            .empty-state p {
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+        .update-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 16px;
+            padding: 24px;
+        }
+
+        .update-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .update-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .update-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            transition: border-color 0.15s,background 0.15s;
+            height: 42px;
+        }
+
+            .update-control:focus-within {
+                border-color: var(--green);
+                background: var(--white);
+            }
+
+            .update-control.at-limit {
+                border-color: var(--danger);
+                background: var(--danger-bg);
+            }
+
+                .update-control.at-limit input {
+                    color: var(--ink);
+                }
+
+            .update-control input {
+                flex: 1;
+                border: none;
+                outline: none;
+                background: transparent;
+                padding: 0 14px;
+                font-family: 'Jost',sans-serif;
+                font-size: 13px;
+                color: var(--ink);
+                height: 42px;
+            }
+
+                .update-control input::placeholder {
+                    color: #b0a898;
+                }
+
+        /* ── INLINE CHARACTER LIMIT WARNING ── */
+        .field-warn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: var(--danger);
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.2s ease, max-height 0.2s ease;
+            pointer-events: none;
+        }
+
+            .field-warn.visible {
+                opacity: 1;
+                max-height: 24px;
+            }
+
+            .field-warn .material-icons {
+                font-size: 12px;
+            }
+
+        /* ── SITE FOOTER (matches registration/login) ── */
+        .site-footer {
+            background: var(--green);
+            border-top: 2px solid rgba(255,255,255,0.12);
+            padding: 0 40px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-shrink: 0;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 -3px 14px rgba(0,0,0,0.22);
+        }
+
+        .site-footer-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(245,240,232,0.25);
+        }
+
+        .site-footer-text {
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: rgba(245,240,232,0.45);
+            font-weight: 500;
+        }
+
+        .site-footer-right {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(245,240,232,0.3);
+        }
+    </style>
+</head>
+<body ng-controller="MySystemController">
+    <div class="topbar">
+        <div class="topbar-brand">
+            <div class="topbar-icon"><i class="material-icons">account_balance</i></div>
+            <div><p class="topbar-name">Barangay Document</p><p class="topbar-sub">Request &amp; Processing System</p></div>
+        </div>
+        <div class="topbar-badge"><i class="material-icons">manage_accounts</i><span>User Management</span></div>
+    </div>
+    <div class="breadbar">
+        <i class="material-icons">home</i>
+        <span class="bread-text">Home</span><span class="bread-sep">/</span>
+        <span class="bread-text" style="color:var(--ink);">Resident Records</span>
+    </div>
+    <div class="page">
+        <h1 class="page-title">Resident Records</h1>
+        <p class="page-sub">View, update, and delete registered resident accounts.</p>
+        <div class="row" style="margin:0;">
+            <div class="col s4 m4 l4" style="width:0;padding:0;margin:0;"></div>
+            <div class="col s4 m4 l4" style="width:100%;max-width:100%;float:none;padding:0;">
+                <div class="row" style="margin:0;">
+                    <div class="card">
+                        <div class="card-head"><i class="material-icons">group</i><span class="card-head-title">Registered Users</span></div>
+                        <table class="styled-table">
+                            <thead><tr><th>First Name</th><th>Last Name</th><th>Action</th></tr></thead>
+                            <tbody>
+                                <tr ng-repeat="fruit in newArray track by $index">
+                                    <td>{{fruit.FName}}</td>
+                                    <td>{{fruit.LName}}</td>
+                                    <td style="white-space:nowrap;">
+                                        <a class="waves-effect waves-light btn btn-update" ng-click="updateFunc($index)">UPDATE</a>
+                                        <a class="waves-effect btn btn-delete" ng-click="deleteFunc($index)">DELETE</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="empty-state" ng-if="newArray.length === 0"><i class="material-icons">inbox</i><p>No residents registered yet.</p></div>
+                    </div>
+                    <div style="margin-bottom:24px;margin-top:4px;">
+                        <a class="waves-effect waves-light btn nav-btn nav-btn-solid" ng-click="goDashboard()"><i class="material-icons" style="font-size:14px;">dashboard</i> DASHBOARD</a>
+                        <a class="waves-effect waves-light btn nav-btn nav-btn-outline" ng-click="goLogin()"><i class="material-icons" style="font-size:14px;">login</i> LOGIN</a>
+                        <a class="waves-effect waves-light btn nav-btn nav-btn-outline" ng-click="goRegister()"><i class="material-icons" style="font-size:14px;">person_add</i> REGISTRATION</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <i class="material-icons">edit</i>
+                            <span class="card-head-title">Update Record</span>
+                            <span style="color:#b0a898;font-size:11px;margin-left:6px;font-weight:300;">— enter new values then click UPDATE on the row above</span>
+                        </div>
+                        <div class="update-grid">
+                            <div class="update-field">
+                                <span class="update-label">First Name</span>
+                                <div class="update-control" ng-class="{'at-limit': newFName.length >= 18}">
+                                    <input type="text" ng-model="newFName" placeholder="New first name" maxlength="18" />
+                                </div>
+                                <span class="field-warn" ng-class="{'visible': newFName.length >= 18}">
+                                    <i class="material-icons">error_outline</i> Maximum of 18 characters reached
+                                </span>
+                            </div>
+                            <div class="update-field">
+                                <span class="update-label">Last Name</span>
+                                <div class="update-control" ng-class="{'at-limit': newLName.length >= 18}">
+                                    <input type="text" ng-model="newLName" placeholder="New last name" maxlength="18" />
+                                </div>
+                                <span class="field-warn" ng-class="{'visible': newLName.length >= 18}">
+                                    <i class="material-icons">error_outline</i> Maximum of 18 characters reached
+                                </span>
+                            </div>
+                            <div class="update-field">
+                                <span class="update-label">Username</span>
+                                <div class="update-control" ng-class="{'at-limit': newUName.length >= 18}">
+                                    <input type="text" ng-model="newUName" placeholder="New username" maxlength="18" />
+                                </div>
+                                <span class="field-warn" ng-class="{'visible': newUName.length >= 18}">
+                                    <i class="material-icons">error_outline</i> Maximum of 18 characters reached
+                                </span>
+                            </div>
+                            <div class="update-field">
+                                <span class="update-label">Password</span>
+                                <div class="update-control" ng-class="{'at-limit': newPassword.length >= 18}">
+                                    <input type="password" ng-model="newPassword" placeholder="New password" maxlength="18" />
+                                </div>
+                                <span class="field-warn" ng-class="{'visible': newPassword.length >= 18}">
+                                    <i class="material-icons">error_outline</i> Maximum of 18 characters reached
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col s4 m4 l4" style="width:0;padding:0;margin:0;"></div>
+        </div>
+    </div>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+        <span class="site-footer-text">Barangay E-Services</span>
+        <div class="site-footer-dot"></div>
+        <span class="site-footer-right">&copy; 2026 All Rights Reserved</span>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+    <script src="~/Scripts/MySystemScripts/Controller.js"></script>
+    <script src="~/Scripts/MySystemScripts/Service.js"></script>
+</body>
+</html>

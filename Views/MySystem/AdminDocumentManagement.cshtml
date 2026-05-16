@@ -1,0 +1,1099 @@
+﻿@{ Layout = null; }
+<!DOCTYPE html>
+<html ng-app="MySystem">
+<head>
+    <meta charset="utf-8" />
+    <title>Document Management — Barangay Document System</title>w
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-w: 220px;
+            --green-dark: #0f2318;
+            --green: #1a3a2a;
+            --green-mid: #2a5c3f;
+            --green-accent: #3d8b5e;
+            --green-light: #4caf7d;
+            --cream: #f4f1eb;
+            --bg: #f0ede6;
+            --white: #ffffff;
+            --ink: #111a15;
+            --muted: #6b7a70;
+            --border: #ddd8cf;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--green-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 22px 20px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--green-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+            .logo-icon .material-icons {
+                color: #fff;
+                font-size: 18px;
+            }
+
+        .logo-text strong {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .logo-text span {
+            color: rgba(255,255,255,0.35);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-section {
+            padding: 20px 12px 8px;
+        }
+
+        .sidebar-section-label {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            padding: 0 8px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 7px;
+            color: rgba(255,255,255,0.55);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            margin-bottom: 2px;
+        }
+
+            .nav-item:hover {
+                background: rgba(255,255,255,0.07);
+                color: rgba(255,255,255,0.85);
+            }
+
+            .nav-item.active {
+                background: var(--green-accent);
+                color: #fff;
+            }
+
+            .nav-item .material-icons {
+                font-size: 17px;
+                flex-shrink: 0;
+            }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.07);
+            margin: 8px 12px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--green-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .user-info strong {
+            display: block;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .user-info span {
+            color: rgba(255,255,255,0.3);
+            font-size: 10px;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 56px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .topbar-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+
+            .icon-btn:hover {
+                background: var(--bg);
+            }
+
+            .icon-btn .material-icons {
+                font-size: 17px;
+                color: var(--muted);
+            }
+
+        .notif-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #f43f5e;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3px;
+            border: 1.5px solid var(--white);
+        }
+
+        .notif-dropdown {
+            position: absolute;
+            top: 42px;
+            right: 0;
+            width: 320px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .notif-drop-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .notif-drop-head strong {
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--ink);
+            }
+
+            .notif-drop-head span {
+                font-size: 11px;
+                color: var(--green-accent);
+                cursor: pointer;
+            }
+
+        .notif-drop-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.12s;
+            align-items: flex-start;
+        }
+
+            .notif-drop-item:last-child {
+                border-bottom: none;
+            }
+
+            .notif-drop-item:hover {
+                background: var(--bg);
+            }
+
+            .notif-drop-item.unread {
+                background: rgba(61,139,94,0.04);
+            }
+
+        .notif-drop-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(61,139,94,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            .notif-drop-icon .material-icons {
+                font-size: 15px;
+                color: var(--green-accent);
+            }
+
+        .notif-drop-body strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .notif-drop-body p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .notif-drop-go {
+            font-size: 10px;
+            color: var(--green-accent);
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        .notif-drop-time {
+            font-size: 10px;
+            color: var(--border);
+            white-space: nowrap;
+            margin-left: auto;
+            padding-top: 2px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .notif-empty {
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 28px 32px;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .page-sub {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* STATS STRIP */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .stat-mini {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .stat-mini-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .stat-mini-icon.green {
+                background: rgba(61,139,94,0.1);
+            }
+
+                .stat-mini-icon.green .material-icons {
+                    color: var(--green-accent);
+                    font-size: 18px;
+                }
+
+            .stat-mini-icon.amber {
+                background: rgba(245,158,11,0.1);
+            }
+
+                .stat-mini-icon.amber .material-icons {
+                    color: #d97706;
+                    font-size: 18px;
+                }
+
+            .stat-mini-icon.blue {
+                background: rgba(59,130,246,0.1);
+            }
+
+                .stat-mini-icon.blue .material-icons {
+                    color: #3b82f6;
+                    font-size: 18px;
+                }
+
+        .stat-mini-val {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            font-family: 'DM Mono', monospace;
+            line-height: 1;
+        }
+
+        .stat-mini-label {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* LAYOUT */
+        .layout-2col {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .card-head {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-head-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-head .material-icons {
+            font-size: 16px;
+            color: var(--green-accent);
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* FORM */
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .field-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            border-radius: 7px;
+            transition: border-color 0.15s;
+            overflow: hidden;
+        }
+
+            .field-control:focus-within {
+                border-color: var(--green);
+                background: var(--white);
+            }
+
+            .field-control .material-icons {
+                padding: 0 12px;
+                color: #c8c4bc;
+                font-size: 17px;
+                flex-shrink: 0;
+            }
+
+            .field-control:focus-within .material-icons {
+                color: var(--green);
+            }
+
+            .field-control input, .field-control select, .field-control textarea {
+                flex: 1;
+                border: none;
+                outline: none;
+                background: transparent;
+                padding: 12px 14px 12px 0;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 13px;
+                color: var(--ink);
+            }
+
+            .field-control textarea {
+                resize: vertical;
+                min-height: 60px;
+            }
+
+        .helper-text {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+            margin-left: 4px;
+        }
+
+        .error-text {
+            color: #f43f5e;
+            font-size: 10px;
+            margin-top: 4px;
+            margin-left: 4px;
+        }
+
+        .char-counter {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+            text-align: right;
+        }
+
+            .char-counter.warning {
+                color: #f59e0b;
+            }
+
+            .char-counter.danger {
+                color: #f43f5e;
+            }
+
+        .field-warning {
+            margin-top: 8px;
+            background: #fff3e0;
+            border-left: 3px solid #f59e0b;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .field-warning .material-icons {
+                font-size: 14px;
+                color: #f59e0b;
+            }
+
+        .btn-main {
+            height: 46px;
+            background: var(--green);
+            border: none;
+            border-radius: 8px;
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            width: 100%;
+        }
+
+            .btn-main:hover {
+                background: var(--green-mid);
+            }
+
+            .btn-main .material-icons {
+                font-size: 16px;
+            }
+
+        /* SEARCH BAR */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+            .search-bar .material-icons {
+                font-size: 16px;
+                color: var(--muted);
+            }
+
+            .search-bar input {
+                flex: 1;
+                border: none;
+                outline: none;
+                background: transparent;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 13px;
+                color: var(--ink);
+            }
+
+                .search-bar input::placeholder {
+                    color: var(--muted);
+                }
+
+        /* DOC LIST */
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.12s;
+        }
+
+            .doc-item:last-child {
+                border-bottom: none;
+            }
+
+            .doc-item:hover {
+                background: var(--bg);
+            }
+
+        .doc-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .doc-index {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: rgba(61,139,94,0.1);
+            color: var(--green-accent);
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .doc-info .doc-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 3px;
+        }
+
+        .doc-info .doc-desc {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .doc-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .doc-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 99px;
+        }
+
+            .doc-badge.days {
+                background: rgba(59,130,246,0.1);
+                color: #3b82f6;
+            }
+
+            .doc-badge.fee {
+                background: rgba(61,139,94,0.1);
+                color: var(--green-accent);
+            }
+
+            .doc-badge.req {
+                background: rgba(107,122,112,0.1);
+                color: var(--muted);
+            }
+
+        .btn-remove {
+            background: none;
+            border: 1px solid rgba(244,63,94,0.2);
+            border-radius: 6px;
+            color: #f43f5e;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'DM Sans', sans-serif;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+            .btn-remove:hover {
+                background: #f43f5e;
+                color: #fff;
+                border-color: #f43f5e;
+            }
+
+        /* PAGINATION */
+        .pagination-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .pagination-info {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .pagination-btns {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pg-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+            .pg-btn:hover {
+                background: var(--green-accent);
+                color: #fff;
+                border-color: var(--green-accent);
+            }
+
+            .pg-btn.active {
+                background: var(--green);
+                color: #fff;
+                border-color: var(--green);
+            }
+
+            .pg-btn:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+
+            .pg-btn .material-icons {
+                font-size: 15px;
+            }
+
+        .empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+            .empty .material-icons {
+                font-size: 32px;
+                color: var(--border);
+                display: block;
+                margin-bottom: 8px;
+            }
+
+        .footer {
+            padding: 16px 32px;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        /* EMPTY STATE for search */
+        .no-results {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+            .no-results .material-icons {
+                font-size: 28px;
+                color: var(--border);
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            .no-results p {
+                font-size: 12px;
+                color: var(--muted);
+            }
+    </style>
+</head>
+<body ng-controller="MySystemController" ng-init="loadAllDocTypes(); initDocPagination()">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="material-icons">account_balance</i></div>
+            <div class="logo-text"><strong>Barangay Docs</strong><span>Admin Portal</span></div>
+        </div>
+        <div class="sidebar-section">
+            <p class="sidebar-section-label">Admin</p>
+            <a class="nav-item" ng-click="goAdminDashboard()"><i class="material-icons">dashboard</i> Dashboard</a>
+            <a class="nav-item active"><i class="material-icons">description</i> Doc Management</a>
+            <a class="nav-item" ng-click="goAdminTracking()"><i class="material-icons">track_changes</i> Processing</a>
+            <a class="nav-item" ng-click="goAdminReports()"><i class="material-icons">bar_chart</i> Reports</a>
+            <a class="nav-item" ng-click="goAdminUsers()"><i class="material-icons">people</i> Users</a>
+            <a class="nav-item" ng-click="goAdminNotifications()"><i class="material-icons">notifications</i> Notifications</a>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section">
+            <p class="sidebar-section-label">System</p>
+            <a class="nav-item" ng-click="logout()"><i class="material-icons">logout</i> Logout</a>
+        </div>
+        <div class="sidebar-bottom">
+            <div class="user-pill">
+                <div class="user-avatar">AD</div>
+                <div class="user-info"><strong>{{FName}} {{LName}}</strong><span>Administrator</span></div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <span class="topbar-title">Document Management</span>
+            <div class="topbar-actions">
+                <div class="icon-btn" ng-click="toggleNotifDropdown()" style="position:relative;">
+                    <i class="material-icons">notifications_none</i>
+                    <span class="notif-count" ng-if="unreadCount > 0">{{unreadCount}}</span>
+                </div>
+                <div class="notif-dropdown" ng-if="showNotifDropdown">
+                    <div class="notif-drop-head"><strong>Notifications</strong><span ng-click="closeNotifDropdown()">Close</span></div>
+                    <div ng-if="bellNotifications.length > 0">
+                        <div class="notif-drop-item" ng-repeat="n in bellNotifications" ng-class="{'unread': n.is_read===0}" ng-click="markRead(n); goAdminTracking()">
+                            <div class="notif-drop-icon"><i class="material-icons">notifications</i></div>
+                            <div class="notif-drop-body">
+                                <strong>{{n.title}}</strong>
+                                <p>{{n.message}}</p>
+                                <span class="notif-drop-go">Click to view Requests →</span>
+                            </div>
+                            <span class="notif-drop-time">{{n.sent_at | date:'MMM d'}}</span>
+                        </div>
+                    </div>
+                    <div class="notif-empty" ng-if="bellNotifications.length === 0">No new notifications.</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Document Types</h1>
+                    <p class="page-sub">Add, manage, and remove available barangay document types.</p>
+                </div>
+            </div>
+
+            <!-- STATS STRIP -->
+            <div class="stats-strip" style="grid-template-columns: 1fr;">
+                <div class="stat-mini">
+                    <div class="stat-mini-icon green"><i class="material-icons">description</i></div>
+                    <div>
+                        <div class="stat-mini-val">{{allDocTypes.length}}</div>
+                        <div class="stat-mini-label">Total Document Types</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="layout-2col">
+                <!-- ADD FORM -->
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-head-left">
+                            <i class="material-icons">add_box</i>
+                            <span class="card-title">Add Document Type</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="field">
+                            <label class="field-label">TYPE NAME *</label>
+                            <div class="field-control">
+                                <i class="material-icons">title</i>
+                                <input type="text" ng-model="newTypeName" placeholder="e.g. Barangay Clearance" maxlength="40" ng-change="validateTypeName()">
+                            </div>
+                            <div class="helper-text">Letters, numbers, spaces, hyphens only. Max 40 chars.</div>
+                            <div class="char-counter" ng-class="{'warning': newTypeName.length > 30, 'danger': newTypeName.length >= 40}">{{newTypeName.length || 0}}/40</div>
+                        </div>
+                        <div class="field">
+                            <label class="field-label">DESCRIPTION *</label>
+                            <div class="field-control">
+                                <i class="material-icons">notes</i>
+                                <textarea ng-model="newTypeDesc" placeholder="Short description of the document" maxlength="60" ng-change="validateDescription()"></textarea>
+                            </div>
+                            <div class="char-counter" ng-class="{'warning': newTypeDesc.length > 45, 'danger': newTypeDesc.length >= 60}">{{newTypeDesc.length || 0}}/60</div>
+                        </div>
+                        <div class="field">
+                            <label class="field-label">REQUIREMENTS *</label>
+                            <div class="field-control">
+                                <i class="material-icons">checklist</i>
+                                <textarea ng-model="newTypeReqs" placeholder="e.g. Valid ID, Proof of residence" maxlength="60" ng-change="validateRequirements()"></textarea>
+                            </div>
+                            <div class="char-counter" ng-class="{'warning': newTypeReqs.length > 45, 'danger': newTypeReqs.length >= 60}">{{newTypeReqs.length || 0}}/60</div>
+                        </div>
+                        <div class="field">
+                            <label class="field-label">PROCESSING DAYS *</label>
+                            <div class="field-control">
+                                <i class="material-icons">schedule</i>
+                                <input type="text" ng-model="newTypeDays" placeholder="e.g. 3 or 2-3 days" maxlength="20" ng-change="validateProcessingDays()" ng-keypress="checkProcessingDaysKey($event)" ng-paste="checkProcessingDaysPaste($event)">
+                            </div>
+                            <div class="field-warning" ng-if="processingDaysWarning">
+                                <i class="material-icons">warning</i><span>{{processingDaysWarning}}</span>
+                            </div>
+                            <div class="char-counter">{{newTypeDays.length || 0}}/20</div>
+                        </div>
+                        <div class="field">
+                            <label class="field-label">FEE (PHP) *</label>
+                            <div class="field-control">
+                                <span style="padding:0 12px;color:#c8c4bc;font-size:15px;flex-shrink:0;font-weight:600;">₱</span>
+                                <input type="text" ng-model="newTypeFee" placeholder="e.g. 100 or 0 for free" maxlength="20" ng-change="validateFee()" ng-keypress="checkFeeKey($event)" ng-paste="checkFeePaste($event)">
+                            </div>
+                            <div class="field-warning" ng-if="feeWarning">
+                                <i class="material-icons">warning</i><span>{{feeWarning}}</span>
+                            </div>
+                            <div class="char-counter">{{newTypeFee.length || 0}}/20</div>
+                        </div>
+                        <button class="btn-main" ng-click="addDocType()">
+                            <i class="material-icons">save</i> Save Document Type
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DOC LIST WITH SEARCH + PAGINATION -->
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-head-left">
+                            <i class="material-icons">list_alt</i>
+                            <span class="card-title">Active Document Types ({{allDocTypes.length}})</span>
+                        </div>
+                    </div>
+
+                    <!-- SEARCH -->
+                    <div class="search-bar">
+                        <i class="material-icons">search</i>
+                        <input type="text" ng-model="docSearchQuery" placeholder="Search document types..." ng-change="docGoToPage(1)">
+                    </div>
+
+                    <!-- LIST -->
+                    <div class="doc-list" ng-if="pagedDocTypes().length > 0">
+                        <div class="doc-item" ng-repeat="dt in pagedDocTypes()">
+                            <div class="doc-left">
+                                <div class="doc-index">{{(docCurrentPage - 1) * docPageSize + $index + 1}}</div>
+                                <div class="doc-info">
+                                    <div class="doc-name">{{dt.type_name}}</div>
+                                    <div class="doc-desc">{{dt.description}}</div>
+                                    <div class="doc-badges">
+                                        <span class="doc-badge days"><i class="material-icons" style="font-size:10px;vertical-align:middle;">schedule</i> {{dt.processing_days}} day(s)</span>
+                                        <span class="doc-badge fee">₱{{dt.fee}}</span>
+                                        <span class="doc-badge req">{{dt.requirements}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-remove" ng-click="removeDocType(dt.doc_type_id)">Remove</button>
+                        </div>
+                    </div>
+
+                    <!-- NO RESULTS -->
+                    <div class="no-results" ng-if="pagedDocTypes().length === 0 && docSearchQuery">
+                        <i class="material-icons">search_off</i>
+                        <p>No document types match "<strong>{{docSearchQuery}}</strong>"</p>
+                    </div>
+
+                    <!-- EMPTY -->
+                    <div class="empty" ng-if="allDocTypes.length === 0 && !docSearchQuery">
+                        <i class="material-icons">inbox</i>No document types added yet.
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <div class="pagination-wrap" ng-if="filteredDocTypes().length > docPageSize">
+                        <span class="pagination-info">
+                            Showing {{(docCurrentPage-1)*docPageSize+1}}–{{Math.min(docCurrentPage*docPageSize, filteredDocTypes().length)}} of {{filteredDocTypes().length}}
+                        </span>
+                        <div class="pagination-btns">
+                            <button class="pg-btn" ng-click="docPrevPage()" ng-disabled="docCurrentPage === 1">
+                                <i class="material-icons">chevron_left</i>
+                            </button>
+                            <button class="pg-btn" ng-repeat="p in docPageRange() track by $index"
+                                    ng-class="{'active': p === docCurrentPage}"
+                                    ng-click="docGoToPage(p)">
+                                {{p}}
+                            </button>
+                            <button class="pg-btn" ng-click="docNextPage()" ng-disabled="docCurrentPage === docTotalPages()">
+                                <i class="material-icons">chevron_right</i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">Barangay E-Services &mdash; Admin Portal &mdash; &copy; 2026</footer>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="~/Scripts/Chart.min.js"></script>
+    <script src="~/Scripts/angular-chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="~/Scripts/MySystemScripts/Controller.js"></script>
+    <script src="~/Scripts/MySystemScripts/Service.js"></script>
+
+
+    <script>
+        // Expose Math to Angular templates
+        angular.element(document).ready(function () {
+            var $injector = angular.element(document.body).injector();
+            var $rootScope = $injector.get('$rootScope');
+            $rootScope.Math = Math;
+        });
+    </script>
+</body>
+</html>

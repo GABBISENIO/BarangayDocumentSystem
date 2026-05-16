@@ -1,0 +1,1450 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html ng-app="MySystem">
+<head>
+    <meta charset="utf-8" />
+    <title>Admin Dashboard — Barangay Document System</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* ========== YOUR EXISTING STYLES (UNCHANGED) ========== */
+        :root {
+            --sidebar-w: 220px;
+            --green-dark: #0f2318;
+            --green: #1a3a2a;
+            --green-mid: #2a5c3f;
+            --green-accent: #3d8b5e;
+            --green-light: #4caf7d;
+            --cream: #f4f1eb;
+            --bg: #f0ede6;
+            --white: #ffffff;
+            --ink: #111a15;
+            --muted: #6b7a70;
+            --border: #ddd8cf;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans',sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--green-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 22px 20px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--green-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+            .logo-icon .material-icons {
+                color: #fff;
+                font-size: 18px;
+            }
+
+        .logo-text strong {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .logo-text span {
+            color: rgba(255,255,255,0.35);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-section {
+            padding: 20px 12px 8px;
+        }
+
+        .sidebar-section-label {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            padding: 0 8px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 7px;
+            color: rgba(255,255,255,0.55);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            margin-bottom: 2px;
+        }
+
+            .nav-item:hover {
+                background: rgba(255,255,255,0.07);
+                color: rgba(255,255,255,0.85);
+            }
+
+            .nav-item.active {
+                background: var(--green-accent);
+                color: #fff;
+            }
+
+            .nav-item .material-icons {
+                font-size: 17px;
+                flex-shrink: 0;
+            }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.07);
+            margin: 8px 12px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--green-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .user-info strong {
+            display: block;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .user-info span {
+            color: rgba(255,255,255,0.3);
+            font-size: 10px;
+        }
+
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 56px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .topbar-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+
+            .icon-btn:hover {
+                background: var(--bg);
+            }
+
+            .icon-btn .material-icons {
+                font-size: 17px;
+                color: var(--muted);
+            }
+
+        .notif-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #f43f5e;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3px;
+            border: 1.5px solid var(--white);
+        }
+
+        .notif-dropdown {
+            position: absolute;
+            top: 42px;
+            right: 0;
+            width: 320px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .notif-drop-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .notif-drop-head strong {
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--ink);
+            }
+
+            .notif-drop-head span {
+                font-size: 11px;
+                color: var(--green-accent);
+                cursor: pointer;
+            }
+
+        .notif-drop-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.12s;
+            align-items: flex-start;
+        }
+
+            .notif-drop-item:last-child {
+                border-bottom: none;
+            }
+
+            .notif-drop-item:hover {
+                background: var(--bg);
+            }
+
+            .notif-drop-item.unread {
+                background: rgba(61,139,94,0.04);
+            }
+
+        .notif-drop-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(61,139,94,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            .notif-drop-icon .material-icons {
+                font-size: 15px;
+                color: var(--green-accent);
+            }
+
+        .notif-drop-body strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .notif-drop-body p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .notif-drop-go {
+            font-size: 10px;
+            color: var(--green-accent);
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        .notif-drop-time {
+            font-size: 10px;
+            color: var(--border);
+            white-space: nowrap;
+            margin-left: auto;
+            padding-top: 2px;
+            font-family: 'DM Mono',monospace;
+        }
+
+        .notif-empty {
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .content {
+            padding: 28px 32px;
+            flex: 1;
+        }
+
+        .welcome-strip {
+            background: var(--green);
+            border-radius: 14px;
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .welcome-strip::before {
+                content: '';
+                position: absolute;
+                right: -60px;
+                top: -60px;
+                width: 220px;
+                height: 220px;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.04);
+            }
+
+        .welcome-text .label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 6px;
+        }
+
+        .welcome-text h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .welcome-text p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            font-weight: 300;
+        }
+
+        .welcome-badge {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1;
+        }
+
+            .welcome-badge .material-icons {
+                color: var(--green-light);
+                font-size: 20px;
+            }
+
+        .welcome-badge-text strong {
+            display: block;
+            color: rgba(255,255,255,0.85);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .welcome-badge-text span {
+            color: rgba(255,255,255,0.35);
+            font-size: 10px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: var(--card-shadow);
+            transition: box-shadow 0.18s,transform 0.18s;
+        }
+
+            .stat-card:hover {
+                box-shadow: 0 4px 20px rgba(26,58,42,0.1);
+                transform: translateY(-2px);
+            }
+
+        .stat-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .stat-icon.green {
+                background: rgba(77,175,125,0.12);
+            }
+
+                .stat-icon.green .material-icons {
+                    color: var(--green-accent);
+                    font-size: 19px;
+                }
+
+            .stat-icon.amber {
+                background: rgba(245,158,11,0.12);
+            }
+
+                .stat-icon.amber .material-icons {
+                    color: #d97706;
+                    font-size: 19px;
+                }
+
+            .stat-icon.blue {
+                background: rgba(59,130,246,0.12);
+            }
+
+                .stat-icon.blue .material-icons {
+                    color: #3b82f6;
+                    font-size: 19px;
+                }
+
+            .stat-icon.rose {
+                background: rgba(244,63,94,0.12);
+            }
+
+                .stat-icon.rose .material-icons {
+                    color: #f43f5e;
+                    font-size: 19px;
+                }
+
+        .stat-trend {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 7px;
+            border-radius: 99px;
+        }
+
+            .stat-trend.up {
+                background: rgba(77,175,125,0.1);
+                color: var(--green-accent);
+            }
+
+            .stat-trend.pend {
+                background: rgba(245,158,11,0.1);
+                color: #d97706;
+            }
+
+            .stat-trend.live {
+                background: rgba(59,130,246,0.1);
+                color: #3b82f6;
+            }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1;
+            margin-bottom: 4px;
+            font-family: 'DM Mono',monospace;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .card-head {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-head-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-head .material-icons {
+            font-size: 16px;
+            color: var(--green-accent);
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .card-subtitle {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        .card-action-btn {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--green-accent);
+            cursor: pointer;
+            background: rgba(61,139,94,0.08);
+            border: 1px solid rgba(61,139,94,0.2);
+            border-radius: 6px;
+            padding: 4px 10px;
+            transition: all 0.15s;
+            text-decoration: none;
+        }
+
+            .card-action-btn:hover {
+                background: rgba(61,139,94,0.15);
+            }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .req-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .req-table th {
+                text-align: left;
+                font-size: 10px;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: var(--muted);
+                font-weight: 600;
+                padding: 0 0 10px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .req-table td {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border);
+                font-size: 12px;
+                color: var(--ink);
+                vertical-align: middle;
+            }
+
+            .req-table tr:last-child td {
+                border-bottom: none;
+            }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+            .status-pill::before {
+                content: '';
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+
+        .btn-approve {
+            background: rgba(61,139,94,0.1);
+            border: 1px solid rgba(61,139,94,0.3);
+            border-radius: 6px;
+            color: var(--green-accent);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+            .btn-approve:hover {
+                background: var(--green-accent);
+                color: #fff;
+            }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.18s;
+            text-decoration: none;
+        }
+
+            .action-btn:hover {
+                border-color: var(--green-accent);
+                background: rgba(61,139,94,0.04);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 16px rgba(26,58,42,0.08);
+            }
+
+            .action-btn.primary {
+                background: var(--green);
+                border-color: var(--green);
+            }
+
+                .action-btn.primary:hover {
+                    background: var(--green-mid);
+                    border-color: var(--green-mid);
+                }
+
+            .action-btn .btn-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .action-btn .btn-icon .material-icons {
+                    font-size: 17px;
+                }
+
+            .action-btn.primary .btn-icon {
+                background: rgba(255,255,255,0.12);
+            }
+
+                .action-btn.primary .btn-icon .material-icons {
+                    color: #fff;
+                }
+
+            .action-btn:not(.primary) .btn-icon {
+                background: var(--cream);
+            }
+
+                .action-btn:not(.primary) .btn-icon .material-icons {
+                    color: var(--green-accent);
+                }
+
+            .action-btn .btn-label {
+                font-size: 12px;
+                font-weight: 600;
+                line-height: 1.1;
+            }
+
+            .action-btn.primary .btn-label {
+                color: #fff;
+            }
+
+            .action-btn:not(.primary) .btn-label {
+                color: var(--ink);
+            }
+
+            .action-btn .btn-desc {
+                font-size: 10px;
+                line-height: 1.3;
+            }
+
+            .action-btn.primary .btn-desc {
+                color: rgba(255,255,255,0.5);
+            }
+
+            .action-btn:not(.primary) .btn-desc {
+                color: var(--muted);
+            }
+
+        .empty {
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+            .empty .material-icons {
+                font-size: 28px;
+                color: var(--border);
+                display: block;
+                margin-bottom: 6px;
+            }
+
+        .footer {
+            padding: 16px 32px;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        /* Enhanced Table Styles */
+        .req-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .req-table th {
+                text-align: left;
+                font-size: 11px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--muted);
+                background: var(--bg);
+                padding: 14px 20px;
+                border-bottom: 2px solid var(--border);
+            }
+
+            .req-table td {
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--border);
+                vertical-align: middle;
+            }
+
+            .req-table tbody tr:hover {
+                background: var(--bg);
+                cursor: pointer;
+            }
+
+        /* Status Pill Enhancement */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+            .status-pill::before {
+                content: '';
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+
+        /* Chart container styling */
+        .charts-row {
+            display: flex;
+            gap: 24px;
+            margin-top: 32px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .chart-card {
+            flex: 1;
+            min-width: 300px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+            .chart-card .card-head {
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .chart-card .card-body {
+                padding: 20px;
+            }
+
+            .chart-card canvas {
+                max-height: 260px;
+                width: 100%;
+            }
+
+        /* ========== PROFESSIONAL CHART OVERRIDES ========== */
+        .pro-chart-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .pro-chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            margin-bottom: 14px;
+        }
+        .pro-chart-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #6b7a70;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .pro-chart-legend-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        .pro-chart-legend-swatch.circle {
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body ng-controller="MySystemController" ng-init="loadDashStats()">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="material-icons">account_balance</i></div>
+            <div class="logo-text"><strong>Barangay Docs</strong><span>Admin Portal</span></div>
+        </div>
+        <div class="sidebar-section">
+            <p class="sidebar-section-label">Admin</p>
+            <a class="nav-item" ng-click="goAdminDashboard()"><i class="material-icons">dashboard</i> Dashboard</a>
+            <a class="nav-item" ng-click="goAdminDocMgmt()"><i class="material-icons">description</i> Doc Management</a>
+            <a class="nav-item" ng-click="goAdminTracking()"><i class="material-icons">track_changes</i> Processing</a>
+            <a class="nav-item" ng-click="goAdminReports()"><i class="material-icons">bar_chart</i> Reports</a>
+            <a class="nav-item" ng-click="goAdminUsers()"><i class="material-icons">people</i> Users</a>
+            <a class="nav-item" ng-click="goAdminNotifications()"><i class="material-icons">notifications</i> Notifications</a>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section">
+            <p class="sidebar-section-label">System</p>
+            <a class="nav-item" ng-click="logout()">
+                <i class="material-icons">logout</i> Logout
+            </a>
+        </div>
+        <div class="sidebar-bottom">
+            <div class="user-pill">
+                <div class="user-avatar">AD</div>
+                <div class="user-info"><strong>{{FName}} {{LName}}</strong><span>Administrator</span></div>
+            </div>
+        </div>
+    </aside>
+    <div class="main">
+        <header class="topbar">
+            <span class="topbar-title">Admin Dashboard</span>
+            <div class="topbar-actions">
+                <div class="icon-btn" ng-click="toggleNotifDropdown()" style="position:relative;">
+                    <i class="material-icons">notifications_none</i>
+                    <span class="notif-count" ng-if="unreadCount > 0">{{unreadCount}}</span>
+                </div>
+                <div class="notif-dropdown" ng-if="showNotifDropdown">
+                    <div class="notif-drop-head"><strong>Notifications</strong><span ng-click="closeNotifDropdown()">Close</span></div>
+                    <div ng-if="bellNotifications.length > 0">
+                        <div class="notif-drop-item" ng-repeat="n in bellNotifications" ng-class="{'unread': n.is_read===0}"
+                             ng-click="markRead(n); goAdminTracking()">
+                            <div class="notif-drop-icon"><i class="material-icons">notifications</i></div>
+                            <div class="notif-drop-body">
+                                <strong>{{n.title}}</strong>
+                                <p>{{n.message}}</p>
+                                <span class="notif-drop-go">Click to view Requests →</span>
+                            </div>
+                            <span class="notif-drop-time">{{n.sent_at | date:'MMM d'}}</span>
+                        </div>
+                    </div>
+                    <div class="notif-empty" ng-if="bellNotifications.length === 0">No new notifications.</div>
+                </div>
+            </div>
+        </header>
+        <div class="content">
+            <div class="welcome-strip">
+                <div class="welcome-text">
+                    <p class="label">Admin Panel</p>
+                    <h1>Welcome, {{FName}}!</h1>
+                    <p>Here's your barangay document system overview.</p>
+                </div>
+                <div class="welcome-badge">
+                    <i class="material-icons">admin_panel_settings</i>
+                    <div class="welcome-badge-text"><strong>Administrator</strong><span>Full access account</span></div>
+                </div>
+            </div>
+            <!-- LIVE STATS FROM tbl_dashboardstats / live DB counts -->
+            <div class="stat-grid" style="grid-template-columns: repeat(5,1fr);">
+                <div class="stat-card">
+                    <div class="stat-card-top"><div class="stat-icon green"><i class="material-icons">description</i></div><span class="stat-trend up">↑ All</span></div>
+                    <div class="stat-value">{{dashStats.total}}</div>
+                    <div class="stat-label">Total Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top"><div class="stat-icon amber"><i class="material-icons">pending_actions</i></div><span class="stat-trend pend">Pending</span></div>
+                    <div class="stat-value">{{dashStats.pending}}</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top"><div class="stat-icon blue"><i class="material-icons">task_alt</i></div><span class="stat-trend live">Done</span></div>
+                    <div class="stat-value">{{dashStats.completed}}</div>
+                    <div class="stat-label">Completed / Approved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top"><div class="stat-icon rose"><i class="material-icons">people</i></div><span class="stat-trend up">↑ Total</span></div>
+                    <div class="stat-value">{{dashStats.residents}}</div>
+                    <div class="stat-label">Registered Residents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-icon rose"><i class="material-icons">cancel</i></div>
+                        <span class="stat-trend" style="background:rgba(244,63,94,0.1);color:#f43f5e;">Rejected</span>
+                    </div>
+                    <div class="stat-value">{{dashStats.rejected}}</div>
+                    <div class="stat-label">Rejected Requests</div>
+                </div>
+            </div>
+
+            <!-- DYNAMIC CHARTS SECTION (Admin) -->
+            <div class="charts-row">
+                <!-- Bar Chart Card -->
+                <div class="chart-card">
+                    <div class="card-head">
+                        <i class="material-icons">bar_chart</i>
+                        <span class="card-title">Monthly Request Trends (All Users)</span>
+                    </div>
+                    <div class="card-body">
+                        <canvas class="chart chart-bar"
+                                chart-data="bardata"
+                                chart-labels="barlabels"
+                                chart-series="barseries"
+                                chart-colors="chartColors">
+                        </canvas>
+                    </div>
+                </div>
+                <!-- Pie Chart Card -->
+                <div class="chart-card">
+                    <div class="card-head">
+                        <i class="material-icons">donut_large</i>
+                        <span class="card-title">Overall Request Distribution</span>
+                    </div>
+                    <div class="card-body">
+                        <canvas class="chart chart-pie"
+                                chart-data="piedata"
+                                chart-labels="pielabels"
+                                chart-colors="chartColors">
+                        </canvas>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="bottom-grid">
+                <!-- Recent Requests - Corrected Version -->
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-head">
+                        <div class="card-head-left">
+                            <i class="material-icons">receipt_long</i>
+                            <span class="card-title">Recent Requests</span>
+                        </div>
+                        <a class="card-action" ng-click="goAdminTracking()">View All</a>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="req-table" ng-if="recentAdminRequests.length > 0" style="width: 100%; border-collapse: separate; border-spacing: 0;">
+                            <thead>
+                                <tr style="background: var(--bg);">
+                                    <th style="text-align: left; padding: 14px 20px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--border);">Resident</th>
+                                    <th style="text-align: left; padding: 14px 20px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--border);">Document</th>
+                                    <th style="text-align: left; padding: 14px 20px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--border);">Date</th>
+                                    <th style="text-align: left; padding: 14px 20px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--border);">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="r in recentAdminRequests" ng-click="goAdminTracking()" style="cursor: pointer; transition: background 0.2s ease;">
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid var(--border); vertical-align: top;">
+                                        <div style="font-weight: 600; color: var(--ink); font-size: 14px;">{{r.full_name}}</div>
+                                        <div style="color: var(--muted); font-size: 11px; margin-top: 4px;">{{r.username}}</div>
+                                    </td>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid var(--border); vertical-align: middle;">
+                                        <span style="font-weight: 500; color: var(--ink); font-size: 13px;">{{r.type_name}}</span>
+                                    </td>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--muted); font-size: 13px;">
+                                        {{r.date_requested | date:'MMM d, yyyy'}}
+                                    </td>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid var(--border); vertical-align: middle;">
+                                        <span class="status-pill" ng-style="getStatusStyle(r.status_name)" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600;">
+                                            {{r.status_name}}
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="empty" ng-if="recentAdminRequests.length === 0" style="padding: 50px 20px; text-align: center;">
+                            <i class="material-icons" style="font-size: 48px; color: var(--border); margin-bottom: 12px;">inbox</i>
+                            <div style="color: var(--muted);">No recent requests yet</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- QUICK ACTIONS -->
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-head-left"><i class="material-icons">bolt</i><div><p class="card-title">Quick Actions</p></div></div>
+                    </div>
+                    <div class="card-body">
+                        <div class="actions-grid">
+                            <a class="action-btn primary" ng-click="goAdminTracking()">
+                                <div class="btn-icon"><i class="material-icons">track_changes</i></div>
+                                <span class="btn-label">Process Requests</span>
+                                <span class="btn-desc">Update statuses</span>
+                            </a>
+                            <a class="action-btn" ng-click="goAdminDocMgmt()">
+                                <div class="btn-icon"><i class="material-icons">description</i></div>
+                                <span class="btn-label">Doc Management</span>
+                                <span class="btn-desc">Add document types</span>
+                            </a>
+                            <a class="action-btn" ng-click="goAdminReports()">
+                                <div class="btn-icon"><i class="material-icons">bar_chart</i></div>
+                                <span class="btn-label">Reports</span>
+                                <span class="btn-desc">Generate & view</span>
+                            </a>
+                            <a class="action-btn" ng-click="goTable()">
+                                <div class="btn-icon"><i class="material-icons">people</i></div>
+                                <span class="btn-label">Residents</span>
+                                <span class="btn-desc">View all users</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">Barangay E-Services &mdash; Admin Portal &mdash; &copy; 2026</footer>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="~/Scripts/Chart.min.js"></script>
+    <script src="~/Scripts/angular-chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="~/Scripts/MySystemScripts/Controller.js"></script>
+
+    <!-- ===== GOD-TIER PROFESSIONAL CHART UPGRADE ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script>
+    (function () {
+        'use strict';
+
+        /* ── Palette ── */
+        var C = {
+            green:       '#1a7a4a',
+            greenMid:    '#2a9d6a',
+            greenLight:  '#4caf7d',
+            greenPale:   '#e8f5ee',
+            amber:       '#f59e0b',
+            amberPale:   '#fffbeb',
+            blue:        '#3b82f6',
+            bluePale:    '#eff6ff',
+            rose:        '#f43f5e',
+            rosePale:    '#fff1f2',
+            ink:         '#111a15',
+            muted:       '#6b7a70',
+            border:      '#ddd8cf',
+            white:       '#ffffff'
+        };
+
+        /* ── Shared plugin: draw rounded grid ── */
+        var gridPlugin = {
+            id: 'customGrid',
+            beforeDraw: function (chart) {
+                var ctx = chart.ctx;
+                ctx.save();
+                ctx.strokeStyle = 'rgba(221,216,207,0.55)';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([4, 4]);
+                var yAxis = chart.scales.y;
+                if (yAxis) {
+                    yAxis.ticks.forEach(function (tick, i) {
+                        var y = yAxis.getPixelForTick(i);
+                        ctx.beginPath();
+                        ctx.moveTo(chart.chartArea.left, y);
+                        ctx.lineTo(chart.chartArea.right, y);
+                        ctx.stroke();
+                    });
+                }
+                ctx.restore();
+            }
+        };
+
+        /* ── Shared tooltip style factory ── */
+        function tooltipConfig(unitLabel) {
+            return {
+                enabled: true,
+                backgroundColor: '#0f2318',
+                titleColor: 'rgba(255,255,255,0.55)',
+                bodyColor: '#ffffff',
+                borderColor: 'rgba(255,255,255,0.08)',
+                borderWidth: 1,
+                titleFont: { family: "'DM Sans', sans-serif", size: 11, weight: '500' },
+                bodyFont: { family: "'DM Mono', monospace", size: 13, weight: '500' },
+                padding: { x: 14, y: 10 },
+                cornerRadius: 8,
+                displayColors: true,
+                boxWidth: 8,
+                boxHeight: 8,
+                callbacks: {
+                    label: function (ctx) {
+                        var v = ctx.parsed.y !== undefined ? ctx.parsed.y : ctx.parsed;
+                        return '  ' + (unitLabel || '') + (typeof v === 'number' ? v.toLocaleString() : v);
+                    }
+                }
+            };
+        }
+
+        /* ── Wait for AngularJS to bind data, then upgrade ── */
+        function tryUpgrade() {
+            var scope = null;
+            try {
+                var el = document.querySelector('[ng-controller]');
+                if (el) scope = angular.element(el).scope();
+            } catch (e) {}
+
+            var barCanvas = document.querySelector('canvas.chart-bar');
+            var pieCanvas = document.querySelector('canvas.chart-pie');
+            if (!barCanvas || !pieCanvas) { setTimeout(tryUpgrade, 300); return; }
+
+            /* Grab live data from AngularJS scope if available */
+            var barLabels  = (scope && scope.barlabels)  || ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            var barSeries  = (scope && scope.barseries)  || ['Requests'];
+            var barData    = (scope && scope.bardata)    || [[14,22,18,31,27,19,35,28,42,38,24,30]];
+            var pieLabels  = (scope && scope.pielabels)  || ['Pending','Completed','Rejected'];
+            var pieData    = (scope && scope.piedata)    || [12,58,8];
+
+            /* Normalize: angular-chart uses [[...]] for bar */
+            var barDatasets = Array.isArray(barData[0]) ? barData : [barData];
+
+            /* ─────────── BAR CHART ─────────── */
+            var barWrap = barCanvas.parentNode;
+            barWrap.style.cssText = 'position:relative;width:100%;height:260px;';
+
+            /* Destroy any existing Chart instance (angular-chart or ours) */
+            var existingBar = Chart.getChart(barCanvas);
+            if (existingBar) existingBar.destroy();
+
+            /* Color palette for multiple series */
+            var seriesPalette = [
+                { bar: C.green,      border: '#0f5c33' },
+                { bar: C.blue,       border: '#1d4ed8' },
+                { bar: C.amber,      border: '#b45309' },
+                { bar: C.rose,       border: '#be123c' }
+            ];
+
+            var datasets = barDatasets.map(function (d, i) {
+                var pal = seriesPalette[i % seriesPalette.length];
+                return {
+                    label: barSeries[i] || ('Series ' + (i + 1)),
+                    data: d,
+                    backgroundColor: pal.bar,
+                    borderColor: pal.border,
+                    borderWidth: 0,
+                    borderRadius: { topLeft: 5, topRight: 5 },
+                    borderSkipped: false,
+                    hoverBackgroundColor: pal.border,
+                    barPercentage: 0.62,
+                    categoryPercentage: 0.75
+                };
+            });
+
+            new Chart(barCanvas, {
+                type: 'bar',
+                data: { labels: barLabels, datasets: datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        duration: 900,
+                        easing: 'easeOutQuart',
+                        delay: function (ctx) { return ctx.dataIndex * 35; }
+                    },
+                    layout: { padding: { top: 8, right: 4, bottom: 0, left: 0 } },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: {
+                                color: C.muted,
+                                font: { family: "'DM Sans', sans-serif", size: 11, weight: '500' },
+                                maxRotation: 0,
+                                autoSkip: false
+                            }
+                        },
+                        y: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: {
+                                color: C.muted,
+                                font: { family: "'DM Mono', monospace", size: 11 },
+                                padding: 8,
+                                maxTicksLimit: 5,
+                                callback: function (v) { return v % 1 === 0 ? v : ''; }
+                            },
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: { display: datasets.length > 1 ? true : false,
+                            labels: {
+                                color: C.muted,
+                                font: { family: "'DM Sans', sans-serif", size: 11 },
+                                boxWidth: 10, boxHeight: 10,
+                                borderRadius: 3,
+                                padding: 16,
+                                usePointStyle: false
+                            }
+                        },
+                        tooltip: tooltipConfig()
+                    }
+                },
+                plugins: [gridPlugin]
+            });
+
+            /* ─────────── PIE / DOUGHNUT CHART ─────────── */
+            var pieWrap = pieCanvas.parentNode;
+            pieWrap.style.cssText = 'position:relative;width:100%;height:260px;display:flex;flex-direction:column;align-items:center;';
+
+            var existingPie = Chart.getChart(pieCanvas);
+            if (existingPie) existingPie.destroy();
+
+            /* Flat, rich palette for slices — no gradients */
+            var sliceColors = [
+                '#f59e0b',   /* amber  — Pending */
+                '#1a7a4a',   /* green  — Completed */
+                '#f43f5e',   /* rose   — Rejected */
+                '#3b82f6',   /* blue   — extra */
+                '#8b5cf6',   /* violet — extra */
+                '#14b8a6'    /* teal   — extra */
+            ];
+            var sliceBorders = ['#b45309','#0f5c33','#be123c','#1d4ed8','#6d28d9','#0d9488'];
+
+            /* Build flat legend ABOVE the canvas */
+            var legendDiv = pieWrap.querySelector('.pro-pie-legend');
+            if (!legendDiv) {
+                legendDiv = document.createElement('div');
+                legendDiv.className = 'pro-pie-legend';
+                legendDiv.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;justify-content:center;width:100%;';
+                pieWrap.insertBefore(legendDiv, pieCanvas);
+            }
+            legendDiv.innerHTML = pieLabels.map(function (lbl, i) {
+                var total = pieData.reduce(function (a, b) { return a + b; }, 0);
+                var pct = total > 0 ? Math.round((pieData[i] / total) * 100) : 0;
+                return '<span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:#6b7a70;font-family:\'DM Sans\',sans-serif;">'
+                    + '<span style="width:9px;height:9px;border-radius:50%;background:' + sliceColors[i % sliceColors.length] + ';flex-shrink:0;"></span>'
+                    + lbl + ' <span style="color:#111a15;font-weight:600;">' + pct + '%</span>'
+                    + '</span>';
+            }).join('');
+
+            /* Resize canvas wrapper to leave room for legend */
+            pieCanvas.style.cssText = 'flex:1;width:100%;max-height:220px;';
+
+            new Chart(pieCanvas, {
+                type: 'doughnut',
+                data: {
+                    labels: pieLabels,
+                    datasets: [{
+                        data: pieData,
+                        backgroundColor: sliceColors.slice(0, pieLabels.length),
+                        borderColor: sliceBorders.slice(0, pieLabels.length),
+                        borderWidth: 2,
+                        hoverOffset: 10,
+                        hoverBorderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    animation: {
+                        animateRotate: true,
+                        animateScale: false,
+                        duration: 900,
+                        easing: 'easeOutQuart'
+                    },
+                    layout: { padding: 10 },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            enabled: true,
+                            backgroundColor: '#0f2318',
+                            titleColor: 'rgba(255,255,255,0.55)',
+                            bodyColor: '#ffffff',
+                            borderColor: 'rgba(255,255,255,0.08)',
+                            borderWidth: 1,
+                            titleFont: { family: "'DM Sans', sans-serif", size: 11, weight: '500' },
+                            bodyFont: { family: "'DM Mono', monospace", size: 13, weight: '500' },
+                            padding: { x: 14, y: 10 },
+                            cornerRadius: 8,
+                            displayColors: true,
+                            boxWidth: 8,
+                            boxHeight: 8,
+                            callbacks: {
+                                label: function (ctx) {
+                                    var total = ctx.dataset.data.reduce(function (a, b) { return a + b; }, 0);
+                                    var pct = total > 0 ? Math.round((ctx.parsed / total) * 100) : 0;
+                                    return '  ' + ctx.parsed.toLocaleString() + '  (' + pct + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            /* ── Re-run when AngularJS scope data updates ── */
+            if (scope) {
+                scope.$watch('bardata', function (newVal) {
+                    if (!newVal) return;
+                    var c = Chart.getChart(barCanvas);
+                    if (!c) return;
+                    var bd = Array.isArray(newVal[0]) ? newVal : [newVal];
+                    bd.forEach(function (d, i) { if (c.data.datasets[i]) c.data.datasets[i].data = d; });
+                    c.update('active');
+                }, true);
+                scope.$watch('barlabels', function (newVal) {
+                    if (!newVal) return;
+                    var c = Chart.getChart(barCanvas);
+                    if (!c) return;
+                    c.data.labels = newVal;
+                    c.update('active');
+                }, true);
+                scope.$watch('piedata', function (newVal) {
+                    if (!newVal) return;
+                    var c = Chart.getChart(pieCanvas);
+                    if (!c) return;
+                    c.data.datasets[0].data = newVal;
+                    c.update('active');
+                    /* refresh legend */
+                    var total = newVal.reduce(function (a, b) { return a + b; }, 0);
+                    var pLabels = c.data.labels;
+                    legendDiv.innerHTML = pLabels.map(function (lbl, i) {
+                        var pct = total > 0 ? Math.round((newVal[i] / total) * 100) : 0;
+                        return '<span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:#6b7a70;font-family:\'DM Sans\',sans-serif;">'
+                            + '<span style="width:9px;height:9px;border-radius:50%;background:' + sliceColors[i % sliceColors.length] + ';flex-shrink:0;"></span>'
+                            + lbl + ' <span style="color:#111a15;font-weight:600;">' + pct + '%</span>'
+                            + '</span>';
+                    }).join('');
+                }, true);
+            }
+        }
+
+        /* Boot after Angular digest */
+        if (document.readyState === 'complete') {
+            setTimeout(tryUpgrade, 600);
+        } else {
+            window.addEventListener('load', function () { setTimeout(tryUpgrade, 600); });
+        }
+    })();
+    </script>
+    <!-- ===== END CHART UPGRADE ===== -->
+</html>

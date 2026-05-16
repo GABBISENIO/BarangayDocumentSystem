@@ -1,0 +1,480 @@
+﻿@{ Layout = null; }
+<!DOCTYPE html>
+<html ng-app="MySystem">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Login — Barangay Document System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --g: #1a3a2a;
+            --g2: #234d38;
+            --cr: #f5f0e8;
+            --ink: #1c1c1c;
+            --mu: #6b6b5e;
+            --bd: #d4cfc4;
+            --wh: #ffffff;
+            --dn: #8b2e2e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--cr);
+            font-family: 'Jost', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            flex: 1;
+        }
+
+        .topbar {
+            background: var(--g);
+            border-bottom: 2px solid rgba(255,255,255,0.12);
+            box-shadow: 0 3px 14px rgba(0,0,0,0.22);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            height: 58px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .topbar-icon .material-icons {
+                color: var(--cr);
+                font-size: 17px;
+            }
+
+        .topbar-name {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--cr);
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .topbar-sub {
+            color: rgba(245,240,232,0.45);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .left-panel {
+            background: var(--g);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 52px 56px;
+            position: relative;
+            overflow: hidden;
+            border-right: 3px solid rgba(255,255,255,0.18);
+            box-shadow: 4px 0 24px rgba(0,0,0,0.28);
+        }
+
+            .left-panel::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background-image: repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(255,255,255,0.04) 47px,rgba(255,255,255,0.04) 48px);
+                pointer-events: none;
+            }
+
+        .left-content {
+            position: relative;
+        }
+
+        .left-rule {
+            width: 40px;
+            height: 2px;
+            background: rgba(255,255,255,0.25);
+            margin-bottom: 22px;
+        }
+
+        .left-headline {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--cr);
+            font-size: 46px;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .left-desc {
+            color: rgba(245,240,232,0.6);
+            font-size: 14px;
+            line-height: 1.7;
+            font-weight: 300;
+            max-width: 320px;
+        }
+
+        .left-footer {
+            color: rgba(245,240,232,0.3);
+            font-size: 11px;
+            position: absolute;
+            bottom: 52px;
+            left: 56px;
+        }
+
+        .right-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            background: var(--wh);
+        }
+
+        .form-wrap {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .form-eyebrow {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--g);
+            margin-bottom: 10px;
+        }
+
+        .form-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 6px;
+            line-height: 1.15;
+        }
+
+        .form-sub {
+            color: var(--mu);
+            font-size: 13px;
+            margin-bottom: 36px;
+            font-weight: 300;
+        }
+
+        .rule {
+            height: 1px;
+            background: var(--bd);
+            margin-bottom: 32px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--mu);
+            margin-bottom: 8px;
+        }
+
+        .field-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--bd);
+            background: var(--cr);
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+            .field-control:focus-within {
+                border-color: var(--g);
+                background: var(--wh);
+            }
+
+            .field-control.at-limit {
+                border-color: var(--dn);
+                background: #fff9f9;
+            }
+
+            .field-control .material-icons {
+                padding: 0 14px;
+                color: var(--bd);
+                font-size: 17px;
+                flex-shrink: 0;
+                transition: color 0.15s;
+            }
+
+            .field-control:focus-within .material-icons {
+                color: var(--g);
+            }
+
+            .field-control.at-limit .material-icons {
+                color: var(--dn);
+            }
+
+            .field-control input {
+                flex: 1;
+                border: none;
+                outline: none;
+                background: transparent;
+                padding: 15px 14px 15px 0;
+                font-family: 'Jost', sans-serif;
+                font-size: 14px;
+                color: var(--ink);
+            }
+
+                .field-control input::placeholder {
+                    color: #bbb8b0;
+                }
+
+        .field-warn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: var(--dn);
+            margin-top: 6px;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.2s ease, max-height 0.2s ease;
+            pointer-events: none;
+        }
+
+            .field-warn.visible {
+                opacity: 1;
+                max-height: 24px;
+            }
+
+            .field-warn .material-icons {
+                font-size: 12px;
+            }
+
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn-main, .btn-ghost {
+            height: 50px;
+            font-family: 'Jost', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+
+        .btn-main {
+            background: var(--g);
+            border: none;
+            color: var(--cr);
+        }
+
+            .btn-main:hover {
+                background: var(--g2);
+                color: var(--cr);
+            }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--bd);
+            color: var(--mu);
+        }
+
+            .btn-ghost:hover {
+                border-color: var(--ink);
+                color: var(--ink);
+            }
+
+        .register-prompt {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--mu);
+            font-weight: 300;
+        }
+
+            .register-prompt a {
+                color: var(--g);
+                font-weight: 600;
+                text-decoration: none;
+                letter-spacing: 0.5px;
+                border-bottom: 1px solid rgba(26,58,42,0.3);
+                padding-bottom: 1px;
+                transition: border-color 0.15s, color 0.15s;
+            }
+
+                .register-prompt a:hover {
+                    color: var(--g2);
+                    border-color: var(--g2);
+                }
+
+        .site-footer {
+            background: var(--g);
+            border-top: 2px solid rgba(255,255,255,0.12);
+            padding: 0 40px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-shrink: 0;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 -3px 14px rgba(0,0,0,0.22);
+        }
+
+        .site-footer-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(245,240,232,0.25);
+        }
+
+        .site-footer-text {
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: rgba(245,240,232,0.45);
+            font-weight: 500;
+        }
+
+        .site-footer-right {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(245,240,232,0.3);
+        }
+    </style>
+</head>
+<body ng-controller="MySystemController">
+    <div class="topbar">
+        <div class="topbar-brand">
+            <div class="topbar-icon"><i class="material-icons">account_balance</i></div>
+            <div>
+                <p class="topbar-name">Barangay Document</p>
+                <p class="topbar-sub">Request &amp; Processing System</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="split">
+        <div class="left-panel">
+            <div class="left-content">
+                <div class="left-rule"></div>
+                <h1 class="left-headline">Serving<br>the<br>Community.</h1>
+                <p class="left-desc">A digital gateway for fast, transparent, and accessible barangay document services.</p>
+            </div>
+            <p class="left-footer">Barangay E-Services &mdash; &copy; 2026</p>
+        </div>
+
+        <div class="right-panel">
+            <div class="form-wrap">
+                <p class="form-eyebrow">Resident Portal</p>
+                <h2 class="form-heading">Sign In</h2>
+                <p class="form-sub">Enter your email and password to access your account.</p>
+                <div class="rule"></div>
+
+                <!-- EMAIL FIELD (replaces username) -->
+                <div class="field">
+                    <label class="field-label">Username or Email</label>
+                    <div class="field-control" ng-class="{'at-limit': loginEmail.length >= 40}">
+                        <i class="material-icons">person</i>
+                        <input type="text"
+                               ng-model="loginEmail"
+                               placeholder="Enter your username or email"
+                               maxlength="40" />
+                    </div>
+                    <span class="field-warn" ng-class="{'visible': loginEmail.length >= 40}">
+                        <i class="material-icons">error_outline</i> Maximum of 40 characters reached
+                    </span>
+                    <span class="field-warn" ng-class="{'visible': loginEmail.length > 0 && !hasAtSymbol(loginEmail)}">
+                        <i class="material-icons">error_outline</i> Email must contain @@
+                    </span>
+                </div>
+
+                <!-- PASSWORD FIELD -->
+                <div class="field" style="margin-bottom:0;">
+                    <label class="field-label">Password</label>
+                    <div class="field-control" ng-class="{'at-limit': loginPassword.length >= 16}">
+                        <i class="material-icons">lock</i>
+                        <input ng-attr-type="{{showLoginPassword ? 'text' : 'password'}}"
+                               ng-model="loginPassword"
+                               placeholder="Enter your password"
+                               maxlength="16" />
+                        <i class="material-icons" ng-click="showLoginPassword=!showLoginPassword" style="cursor:pointer; padding-right:14px; color:#bbb8b0; font-size:17px; flex-shrink:0;">{{showLoginPassword ? 'visibility_off' : 'visibility'}}</i>
+                    </div>
+                    <span class="field-warn" ng-class="{'visible': loginPassword.length >= 16}">
+                        <i class="material-icons">error_outline</i> Maximum of 16 characters reached
+                    </span>
+                </div>
+
+                <div class="btn-row">
+                    <a class="btn-main" ng-click="login()">
+                        <i class="material-icons" style="font-size:16px;">login</i> LOGIN
+                    </a>
+                    <a class="btn-ghost" ng-click="cancel()">
+                        <i class="material-icons" style="font-size:16px;">clear</i> CANCEL
+                    </a>
+                </div>
+
+                <!-- REGISTER REDIRECT -->
+                <p class="register-prompt">
+                    Don't have an account? <a href="/MySystem/MySystemRegistration">Create one here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <span class="site-footer-text">Barangay E-Services</span>
+        <div class="site-footer-dot"></div>
+        <span class="site-footer-right">&copy; 2026 All Rights Reserved</span>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+    <script src="~/Scripts/MySystemScripts/Controller.js"></script>
+    <script src="~/Scripts/MySystemScripts/Service.js"></script>
+</body>
+</html>

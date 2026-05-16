@@ -1,0 +1,38 @@
+﻿<div class="card">
+    <div class="card-head">
+        <div class="card-head-left">
+            <i class="material-icons">people</i>
+            <span class="card-title">Manage User Roles</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <table class="req-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Username</th>
+                    <th>Current Role</th>
+                    <th>Change Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="u in allUsers">
+                    <td>{{u.first_name}} {{u.last_name}}</td>
+                    <td>{{u.username}}</td>
+                    <td>
+                        <span class="status-pill" ng-style="getRoleStyle(u.role_name)">{{u.role_name}}</span>
+                    </td>
+                    <td>
+                        <select ng-model="u.newRoleId" ng-change="updateUserRole(u.user_id, u.newRoleId)">
+                            <option value="">Select Role</option>
+                            <option value="1">Resident</option>
+                            <option value="2">Admin</option>
+                            <option value="3">Staff</option>
+                            <option value="4">Secretary</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

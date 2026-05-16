@@ -1,0 +1,944 @@
+﻿@{ Layout = null; }
+<!DOCTYPE html>
+<html ng-app="MySystem">
+<head>
+    <meta charset="utf-8" />
+    <title>Reports — Barangay Document System</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-w: 220px;
+            --green-dark: #0f2318;
+            --green: #1a3a2a;
+            --green-mid: #2a5c3f;
+            --green-accent: #3d8b5e;
+            --green-light: #4caf7d;
+            --cream: #f4f1eb;
+            --bg: #f0ede6;
+            --white: #ffffff;
+            --ink: #111a15;
+            --muted: #6b7a70;
+            --border: #ddd8cf;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+            --dn: #8b2e2e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans',sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--green-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 22px 20px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--green-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+            .logo-icon .material-icons {
+                color: #fff;
+                font-size: 18px;
+            }
+
+        .logo-text strong {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .logo-text span {
+            color: rgba(255,255,255,0.35);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-section {
+            padding: 20px 12px 8px;
+        }
+
+        .sidebar-section-label {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            padding: 0 8px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 7px;
+            color: rgba(255,255,255,0.55);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            margin-bottom: 2px;
+        }
+
+            .nav-item:hover {
+                background: rgba(255,255,255,0.07);
+                color: rgba(255,255,255,0.85);
+            }
+
+            .nav-item.active {
+                background: var(--green-accent);
+                color: #fff;
+            }
+
+            .nav-item .material-icons {
+                font-size: 17px;
+                flex-shrink: 0;
+            }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.07);
+            margin: 8px 12px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--green-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .user-info strong {
+            display: block;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .user-info span {
+            color: rgba(255,255,255,0.3);
+            font-size: 10px;
+        }
+
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 56px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .topbar-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+
+            .icon-btn:hover {
+                background: var(--bg);
+            }
+
+            .icon-btn .material-icons {
+                font-size: 17px;
+                color: var(--muted);
+            }
+
+        .notif-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #f43f5e;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3px;
+        }
+
+        .notif-dropdown {
+            position: absolute;
+            top: 42px;
+            right: 0;
+            width: 300px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .notif-drop-head {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .notif-drop-head strong {
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--ink);
+            }
+
+            .notif-drop-head span {
+                font-size: 11px;
+                color: var(--green-accent);
+                cursor: pointer;
+            }
+
+        .notif-drop-item {
+            display: flex;
+            gap: 10px;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+            .notif-drop-item:last-child {
+                border-bottom: none;
+            }
+
+            .notif-drop-item:hover {
+                background: var(--bg);
+            }
+
+            .notif-drop-item.unread {
+                background: rgba(61,139,94,0.04);
+            }
+
+        .notif-drop-body strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 1px;
+        }
+
+        .notif-drop-body p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .notif-empty {
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .content {
+            padding: 28px 32px;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .page-sub {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .card-head {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .card-head .material-icons {
+                font-size: 16px;
+                color: var(--green-accent);
+            }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .field-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            border-radius: 7px;
+            transition: border-color 0.15s;
+            overflow: hidden;
+        }
+
+            .field-control:focus-within {
+                border-color: var(--green);
+                background: var(--white);
+            }
+
+            .field-control .material-icons {
+                padding: 0 12px;
+                color: #c8c4bc;
+                font-size: 17px;
+                flex-shrink: 0;
+            }
+
+            .field-control:focus-within .material-icons {
+                color: var(--green);
+            }
+
+            .field-control input, .field-control select {
+                flex: 1;
+                border: none;
+                outline: none;
+                background: transparent;
+                padding: 12px 14px 12px 0;
+                font-family: 'DM Sans',sans-serif;
+                font-size: 13px;
+                color: var(--ink);
+            }
+
+        .btn-main {
+            height: 46px;
+            background: var(--green);
+            border: none;
+            border-radius: 8px;
+            color: var(--cream);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            width: 100%;
+        }
+
+            .btn-main:hover {
+                background: var(--green-mid);
+            }
+
+            .btn-main .material-icons {
+                font-size: 16px;
+            }
+
+        .report-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .report-item {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+            .report-item:last-child {
+                border-bottom: none;
+            }
+
+        .report-item-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .report-type {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .report-date {
+            font-size: 10px;
+            color: var(--muted);
+            font-family: 'DM Mono',monospace;
+        }
+
+        .report-content {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .btn-edit-sm {
+            background: rgba(61,139,94,0.08);
+            border: 1px solid rgba(61,139,94,0.25);
+            border-radius: 6px;
+            color: var(--green-accent);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+            .btn-edit-sm:hover {
+                background: rgba(61,139,94,0.18);
+            }
+
+            .btn-edit-sm .material-icons {
+                font-size: 12px;
+            }
+
+        .btn-del-sm {
+            background: transparent;
+            border: 1px solid #d4b0b0;
+            border-radius: 6px;
+            color: var(--dn);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+            .btn-del-sm:hover {
+                background: #fff0f0;
+                border-color: var(--dn);
+            }
+
+            .btn-del-sm .material-icons {
+                font-size: 12px;
+            }
+
+        .edit-area {
+            margin-top: 8px;
+        }
+
+            .edit-area textarea {
+                width: 100%;
+                border: 1px solid var(--border);
+                background: var(--cream);
+                border-radius: 7px;
+                padding: 10px 12px;
+                font-family: 'DM Sans',sans-serif;
+                font-size: 12px;
+                color: var(--ink);
+                outline: none;
+                resize: vertical;
+                min-height: 60px;
+                transition: border-color 0.15s;
+            }
+
+                .edit-area textarea:focus {
+                    border-color: var(--green);
+                    background: var(--white);
+                }
+
+        .edit-btns {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .btn-save-sm {
+            background: var(--green);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-family: 'DM Sans',sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 5px 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+            .btn-save-sm:hover {
+                background: var(--green-mid);
+            }
+
+        .btn-cancel-sm {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--muted);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 5px 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+            .btn-cancel-sm:hover {
+                border-color: var(--ink);
+                color: var(--ink);
+            }
+
+        .empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+            .empty .material-icons {
+                font-size: 32px;
+                color: var(--border);
+                display: block;
+                margin-bottom: 8px;
+            }
+
+        .footer {
+            padding: 16px 32px;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .report-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+            .report-search .material-icons {
+                font-size: 16px;
+                color: var(--muted);
+            }
+
+            .report-search input {
+                flex: 1;
+                border: none;
+                outline: none;
+                background: transparent;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 13px;
+                color: var(--ink);
+            }
+
+                .report-search input::placeholder {
+                    color: var(--muted);
+                }
+
+        .report-meta {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .report-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(61,139,94,0.1);
+            color: var(--green-accent);
+        }
+
+            .report-badge.date {
+                background: rgba(59,130,246,0.1);
+                color: #3b82f6;
+            }
+
+        .pagination-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .pagination-info {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .pagination-btns {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pg-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+            .pg-btn:hover {
+                background: var(--green-accent);
+                color: #fff;
+                border-color: var(--green-accent);
+            }
+
+            .pg-btn.active {
+                background: var(--green);
+                color: #fff;
+                border-color: var(--green);
+            }
+
+            .pg-btn:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+
+            .pg-btn .material-icons {
+                font-size: 15px;
+            }
+
+        .no-results {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+            .no-results .material-icons {
+                font-size: 28px;
+                color: var(--border);
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            .no-results p {
+                font-size: 12px;
+                color: var(--muted);
+            }
+    </style>
+</head>
+<body ng-controller="MySystemController" ng-init="loadReports()">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="material-icons">account_balance</i></div>
+            <div class="logo-text"><strong>Barangay Docs</strong><span>Admin Portal</span></div>
+        </div>
+        <div class="sidebar-section">
+            <p class="sidebar-section-label">Admin</p>
+            <a class="nav-item" ng-click="goAdminDashboard()"><i class="material-icons">dashboard</i> Dashboard</a>
+            <a class="nav-item" ng-click="goAdminDocMgmt()"><i class="material-icons">description</i> Doc Management</a>
+            <a class="nav-item" ng-click="goAdminTracking()"><i class="material-icons">track_changes</i> Processing</a>
+            <a class="nav-item active"><i class="material-icons">bar_chart</i> Reports</a>
+            <a class="nav-item" ng-click="goAdminUsers()"><i class="material-icons">people</i> Users</a>
+            <a class="nav-item" ng-click="goAdminNotifications()"><i class="material-icons">notifications</i> Notifications</a>
+        </div>
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-section-label">System</p>
+            <a class="nav-item" ng-click="logout()">
+                <i class="material-icons">logout</i> Logout
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="user-pill">
+                <div class="user-avatar">AD</div>
+                <div class="user-info"><strong>{{FName}} {{LName}}</strong><span>Administrator</span></div>
+            </div>
+        </div>
+    </aside>
+    <div class="main">
+        <header class="topbar">
+            <span class="topbar-title">Reports</span>
+            <div class="topbar-actions">
+                <div class="icon-btn" ng-click="toggleNotifDropdown()" style="position:relative;">
+                    <i class="material-icons">notifications_none</i>
+                    <span class="notif-count" ng-if="unreadCount > 0">{{unreadCount}}</span>
+                </div>
+                <div class="notif-dropdown" ng-if="showNotifDropdown">
+                    <div class="notif-drop-head"><strong>Notifications</strong><span ng-click="closeNotifDropdown()">Close</span></div>
+                    <div ng-if="bellNotifications.length > 0">
+                        <div class="notif-drop-item" ng-repeat="n in bellNotifications" ng-class="{'unread': n.is_read===0}" ng-click="markRead(n)">
+                            <div class="notif-drop-body"><strong>{{n.title}}</strong><p>{{n.message}}</p></div>
+                        </div>
+                    </div>
+                    <div class="notif-empty" ng-if="bellNotifications.length === 0">No notifications.</div>
+                </div>
+            </div>
+        </header>
+        <div class="content">
+            <div class="page-header">
+                <h1 class="page-title">Reports</h1>
+                <p class="page-sub">Generate, update, and delete request reports. Saved to <strong>tbl_reports</strong>.</p>
+            </div>
+            <div class="grid-2">
+                <!-- GENERATE FORM -->
+                <div class="card">
+                    <div class="card-head"><i class="material-icons">add_chart</i><span class="card-title">Generate Report</span></div>
+                    <div class="card-body">
+                        <div class="field">
+                            <label class="field-label">Report Type</label>
+                            <div class="field-control">
+                                <i class="material-icons">analytics</i>
+                                <select ng-model="reportType">
+                                    <option value="Monthly">Monthly — covers one calendar month</option>
+                                    <option value="Weekly">Weekly — covers a 7-day period</option>
+                                    <option value="Annual">Annual — covers a full year</option>
+                                    <option value="Custom">Custom — any date range</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="field-label">Date From *</label>
+                            <div class="field-control"><i class="material-icons">calendar_today</i><input type="date" ng-model="reportDateFrom" /></div>
+                        </div>
+                        <div class="field">
+                            <label class="field-label">Date To *</label>
+                            <div class="field-control"><i class="material-icons">event</i><input type="date" ng-model="reportDateTo" /></div>
+                        </div>
+                        <button class="btn-main" ng-click="generateReport()"><i class="material-icons">bar_chart</i> GENERATE REPORT</button>
+                    </div>
+                </div>
+                <!-- REPORT HISTORY -->
+                <div class="card">
+                    <div class="card-head"><i class="material-icons">history</i><span class="card-title">Report History ({{reportsList.length}})</span></div>
+
+                    <!-- SEARCH -->
+                    <div class="report-search">
+                        <i class="material-icons">search</i>
+                        <input type="text" ng-model="reportSearchQuery" placeholder="Search by type or content..." ng-change="reportGoToPage(1)">
+                    </div>
+
+                    <!-- LIST -->
+                    <div class="report-list" ng-if="pagedReports().length > 0">
+                        <div class="report-item" ng-repeat="r in pagedReports()">
+                            <div class="report-item-head">
+                                <span class="report-type">{{r.report_type}} Report</span>
+                                <span class="report-date">{{r.generated_at | date:'MMM d, yyyy HH:mm'}}</span>
+                            </div>
+                            <div class="report-meta">
+                                <span class="report-badge">{{r.report_type}}</span>
+                                <span class="report-badge date"><i class="material-icons" style="font-size:10px;vertical-align:middle;">calendar_today</i> {{r.date_from | date:'MMM d'}} – {{r.date_to | date:'MMM d, yyyy'}}</span>
+                            </div>
+                            <div class="report-content" ng-if="editingReport !== r.report_id">{{r.content}}</div>
+                            <div class="edit-area" ng-if="editingReport === r.report_id">
+                                <textarea ng-model="editReportContent" maxlength="500"></textarea>
+                                <div class="edit-btns">
+                                    <button class="btn-save-sm" ng-click="saveReportEdit(r.report_id)">Save</button>
+                                    <button class="btn-cancel-sm" ng-click="cancelReportEdit()">Cancel</button> 
+                                </div>
+                            </div>
+                            <div class="report-actions" ng-if="editingReport !== r.report_id">
+                                <button class="btn-edit-sm" ng-click="startEditReport(r)"><i class="material-icons">edit</i> Edit</button>
+                                <button class="btn-del-sm" ng-click="deleteReport(r.report_id)"><i class="material-icons">delete_outline</i> Delete</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NO SEARCH RESULTS -->
+                    <div class="no-results" ng-if="pagedReports().length === 0 && reportSearchQuery">
+                        <i class="material-icons">search_off</i>
+                        <p>No reports match "<strong>{{reportSearchQuery}}</strong>"</p>
+                    </div>
+
+                    <!-- TRULY EMPTY -->
+                    <div class="empty" ng-if="reportsList.length === 0 && !reportSearchQuery">
+                        <i class="material-icons">bar_chart</i>No reports generated yet.
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <div class="pagination-wrap" ng-if="filteredReports().length > reportPageSize">
+                        <span class="pagination-info">
+                            Showing {{(reportCurrentPage-1)*reportPageSize+1}}–{{Math.min(reportCurrentPage*reportPageSize, filteredReports().length)}} of {{filteredReports().length}}
+                        </span>
+                        <div class="pagination-btns">
+                            <button class="pg-btn" ng-click="reportPrevPage()" ng-disabled="reportCurrentPage === 1">
+                                <i class="material-icons">chevron_left</i>
+                            </button>
+                            <button class="pg-btn" ng-repeat="p in reportPageRange() track by $index"
+                                    ng-class="{'active': p === reportCurrentPage}"
+                                    ng-click="reportGoToPage(p)">
+                                {{p}}
+                            </button>
+                            <button class="pg-btn" ng-click="reportNextPage()" ng-disabled="reportCurrentPage === reportTotalPages()">
+                                <i class="material-icons">chevron_right</i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">Barangay E-Services &mdash; Admin Portal &mdash; &copy; 2026</footer>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+    <script src="~/Scripts/MySystemScripts/Controller.js"></script>
+    <script src="~/Scripts/MySystemScripts/Service.js"></script>
+    <script>
+        angular.element(document).ready(function () {
+            var $injector = angular.element(document.body).injector();
+            var $rootScope = $injector.get('$rootScope');
+            $rootScope.Math = Math;
+        });
+    </script>
+</body>
+</html>
