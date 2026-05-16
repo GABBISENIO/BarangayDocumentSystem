@@ -1,4 +1,5 @@
-﻿var app = angular.module("MySystem", ['chart.js']);
+﻿// feature-update branch test
+var app = angular.module("MySystem", ['chart.js']);
 
 app.filter('range', function () {
     return function (input, total) {
